@@ -24,4 +24,5 @@ Untuk preview sementara tanpa login gunakan `npx vercel@latest deploy --temporar
 - Sesi lima foto bebas atau sesi dengan bingkai dan jumlah slot yang dipandu.
 - Sembilan filter live, cermin, pergantian kamera, timer, dan perekaman klip WebM.
 - Bingkai Bima Sakti, stiker, pratinjau komposit, unduhan PNG, dan GIF animasi.
-- Foto dan klip disimpan di memori browser. Saat membuat GIF, foto dikirim hanya ke endpoint Flask aplikasi ini untuk diproses dengan Pillow; tidak ada layanan pihak ketiga.
+- Hasil foto bisa diunduh gratis atau dibagikan lewat QR. Membuat QR mengunggah foto ke Vercel Blob publik; siapa pun dengan tautannya dapat melihatnya. Buat Blob store publik dan hubungkan ke proyek Vercel untuk mengaktifkan fitur tersebut.
+- Foto dan klip tetap di browser kecuali pengguna memilih membuat GIF atau QR. GIF diproses aplikasi; QR menyimpan hasil foto di Vercel Blob dan tidak mengenakan biaya kepada pengunjung untuk mengunduh.

@@ -145,6 +145,15 @@ h1 em { color: var(--lavender); font-weight: 500; }
 .sticker-list {display:flex;gap:8px}.sticker-list button{min-width:36px;height:35px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:#e5d6b7;font-size:16px}.sticker-list button.active{border-color:var(--gold);background:rgba(226,199,151,.12)}
 .download-actions {display:grid;grid-template-columns:1fr 1fr;gap:8px}.download-actions .button{padding:0 12px;gap:10px;font-size:8px}.download-actions .button:first-child{grid-column:span 2}.download-actions .button:disabled{opacity:.42;cursor:not-allowed;transform:none}
 .editor-privacy {margin:13px 0 0;color:#85839a;font-size:9px;line-height:1.7}
+.share-dialog {width:min(420px,calc(100vw - 32px));padding:30px;border:1px solid rgba(205,198,255,.25);background:#121329;color:var(--cream);text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.share-dialog::backdrop {background:rgba(5,6,18,.78);backdrop-filter:blur(6px)}
+.share-dialog .eyebrow {justify-content:center}
+.share-dialog h2 {margin:14px 0 8px;font:500 27px var(--serif)}
+.share-description,.share-privacy {color:#aaa8bd;font-size:11px;line-height:1.7}
+.share-dialog img {display:block;width:220px;height:220px;margin:20px auto;background:#fff}
+.share-dialog .button {text-decoration:none}
+.share-dialog .share-privacy {margin-top:16px;font-size:9px}
+.share-close {position:absolute;top:10px;right:13px;border:0;background:none;color:#b9b4c9;font-size:25px}
 .editor-bottom {display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:15px;border-top:1px solid var(--line)}
 .photo-strip {display:flex;gap:8px;overflow:auto}.photo-strip img{width:53px;height:53px;object-fit:cover;border:1px solid rgba(239,207,151,.35)}
 @media(max-width:850px){.hero-screen{gap:0}.hero-art{min-height:440px}.photo-stack{transform:scale(.85) rotate(-6deg)}.studio-grid{grid-template-columns:minmax(0,1fr) 165px;gap:15px}.editor-grid{grid-template-columns:minmax(0,1fr) 280px;gap:18px}.frame-picker{grid-template-columns:repeat(4,1fr)}}

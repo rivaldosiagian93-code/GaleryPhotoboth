@@ -1,10 +1,13 @@
 import base64
 import io
+import os
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 from PIL import Image
 
-from app import app
+from app import app, blob_sync
 
 
 class PhotoboothAppTests(unittest.TestCase):
@@ -38,6 +41,32 @@ class PhotoboothAppTests(unittest.TestCase):
             json={"photos": [self.image_data_url("#7a68ad")]},
         )
         self.assertEqual(response.status_code, 400)
+
+    def test_share_endpoint_uploads_photo_and_returns_qr(self):
+        uploaded = SimpleNamespace(download_url="https://photos.public.blob.vercel-storage.com/result.jpg")
+        with patch.dict(os.environ, {"BLOB_READ_WRITE_TOKEN": "test-token"}):
+            with patch.object(blob_sync, "put_blob", return_value=uploaded) as put_blob:
+                response = self.client.post(
+                    "/api/share",
+                    json={"photo": self.image_data_url("#7a68ad")},
+                )
+
+        self.assertEqual(response.status_code, 200)
+        result = response.get_json()
+        self.assertEqual(result["download_url"], uploaded.download_url)
+        qr_bytes = base64.b64decode(result["qr_data_url"].split(",", 1)[1])
+        with Image.open(io.BytesIO(qr_bytes)) as qr_image:
+            self.assertEqual(qr_image.format, "PNG")
+        put_blob.assert_called_once()
+
+    def test_share_endpoint_requires_blob_storage(self):
+        with patch.dict(os.environ, {}, clear=True):
+            response = self.client.post(
+                "/api/share",
+                json={"photo": self.image_data_url("#7a68ad")},
+            )
+
+        self.assertEqual(response.status_code, 503)
 
 
 if __name__ == "__main__":

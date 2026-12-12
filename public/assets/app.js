@@ -412,6 +412,33 @@ async function createGif() {
   }
 }
 
+async function createPhotoQr() {
+  const button = document.querySelector("#shareButton");
+  const error = document.querySelector("#shareError");
+  error.classList.add("hidden");
+  button.disabled = true;
+  button.querySelector("span").textContent = "…";
+  try {
+    const response = await fetch("/api/share", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ photo: canvas.toDataURL("image/jpeg", .88) })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "QR belum dapat dibuat.");
+    document.querySelector("#shareQr").src = result.qr_data_url;
+    const shareLink = document.querySelector("#shareLink");
+    shareLink.href = result.download_url;
+    document.querySelector("#shareDialog").showModal();
+  } catch (errorResult) {
+    error.textContent = errorResult.message || "QR belum dapat dibuat. Coba lagi.";
+    error.classList.remove("hidden");
+  } finally {
+    button.disabled = false;
+    button.querySelector("span").textContent = "▦";
+  }
+}
+
 function recordClip() {
   if (!stream) return;
   const button = document.querySelector("#recordButton");
@@ -492,6 +519,8 @@ document.querySelector("#cameraHelp").addEventListener("click", () => showCamera
 document.querySelector("#retakeButton").addEventListener("click", () => beginSession(sessionMode, chosenFrame));
 document.querySelector("#downloadButton").addEventListener("click", downloadCanvas);
 document.querySelector("#gifButton").addEventListener("click", createGif);
+document.querySelector("#shareButton").addEventListener("click", createPhotoQr);
+document.querySelector("#closeShareDialog").addEventListener("click", () => document.querySelector("#shareDialog").close());
 document.querySelector("#downloadClipButton").addEventListener("click", () => {
   if (!clipUrl) return;
   const link = document.createElement("a");

@@ -150,14 +150,24 @@
           <section class="edit-group"><h2>03 <span>ADD A LITTLE MAGIC</span></h2><div class="sticker-list" id="stickerList">
             <button data-sticker="✦" aria-label="Tambahkan stiker bintang">✦</button><button data-sticker="☾" aria-label="Tambahkan stiker bulan">☾</button><button data-sticker="♡" aria-label="Tambahkan stiker hati">♡</button><button data-sticker="✧" aria-label="Tambahkan stiker kilau">✧</button><button data-sticker="2026" aria-label="Tambahkan stiker tahun 2026">2026</button>
           </div></section>
-          <div class="download-actions"><button class="button button-primary" id="downloadButton">UNDUH FOTO <span>↓</span></button><button class="button button-secondary" id="gifButton">BUAT GIF <span>✦</span></button><button class="button button-secondary" id="downloadClipButton" disabled>UNDUH KLIP <span>↓</span></button></div>
-          <p class="editor-privacy">✧ &nbsp;Foto hanya dikirim ke aplikasi ini saat membuat GIF. Tidak ada layanan pihak ketiga.</p>
+          <div class="download-actions"><button class="button button-primary" id="downloadButton">UNDUH FOTO <span>↓</span></button><button class="button button-secondary" id="gifButton">BUAT GIF <span>✦</span></button><button class="button button-secondary" id="downloadClipButton" disabled>UNDUH KLIP <span>↓</span></button><button class="button button-secondary" id="shareButton">BUAT QR GRATIS <span>▦</span></button></div>
+          <p class="editor-privacy">✧ &nbsp;Unduh gratis tanpa pembayaran. Foto baru diunggah ke Vercel Blob jika kamu memilih membuat QR; siapa pun yang memegang QR dapat melihatnya.</p>
           <p class="camera-error hidden" id="gifError" role="alert"></p>
+          <p class="camera-error hidden" id="shareError" role="alert"></p>
         </div>
       </div>
       <div class="editor-bottom"><div id="photoStrip" class="photo-strip"></div><button class="text-button" id="newSessionButton">Mulai sesi baru ↗</button></div>
     </section>
   </main>
+  <dialog class="share-dialog" id="shareDialog" aria-labelledby="shareTitle">
+    <button class="share-close" id="closeShareDialog" aria-label="Tutup kode QR">×</button>
+    <p class="eyebrow"><span class="eyebrow-line"></span> READY TO SHARE</p>
+    <h2 id="shareTitle">Scan untuk ambil fotomu.</h2>
+    <p class="share-description">Pindai QR dengan ponsel untuk membuka dan mengunduh foto. Gratis, tanpa pembayaran.</p>
+    <img id="shareQr" alt="Kode QR untuk membuka hasil foto">
+    <a id="shareLink" class="button button-primary" target="_blank" rel="noopener noreferrer">BUKA FOTO <span>↗</span></a>
+    <p class="share-privacy">Foto disimpan di penyimpanan publik Vercel Blob. Bagikan QR hanya kepada orang yang boleh melihat foto ini.</p>
+  </dialog>
   <footer class="site-footer"><span>✦ &nbsp;STARS PHOTOBOOTH</span><span>END OF YEAR, IN ANOTHER UNIVERSE.</span><span>MADE OF LITTLE MOMENTS</span></footer>
   <script src="/assets/app.js" defer></script>
 </body>
