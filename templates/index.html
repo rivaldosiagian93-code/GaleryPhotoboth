@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a1a">
+  <meta name="description" content="StarsPhotobooth — simpan momen akhir tahunmu di antara bintang-bintang.">
+  <title>StarsPhotobooth — A little galaxy of memories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div class="sky-glow" aria-hidden="true"></div>
+  <div class="star-field" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-go-home aria-label="StarsPhotobooth, kembali ke beranda">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span><strong>STARS<span>PHOTOBOOTH</span></strong><small>A LITTLE GALAXY OF MEMORIES</small></span>
+    </a>
+    <div class="topbar-note"><span class="status-dot"></span><span id="topStatus">YOUR YEAR, IN A CONSTELLATION</span></div>
+  </header>
+
+  <main>
+    <section class="screen hero-screen" id="homeScreen">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A YEAR WORTH REMEMBERING</p>
+        <h1>One last look<br>at <em>the stars.</em></h1>
+        <p class="hero-intro">Sebelum tahun ini jadi kenangan, abadikan semua cerita kecilmu. Satu jepretan, satu rasi bintang, selamanya milikmu.</p>
+        <div class="feature-list" aria-label="Fitur photobooth">
+          <span><i>✧</i> Foto</span><span><i>✧</i> Bingkai</span><span><i>✧</i> Filter</span>
+          <span><i>✧</i> Stiker</span><span><i>✧</i> GIF & video</span><span><i>✧</i> Unduh</span>
+        </div>
+        <button class="button button-primary" id="startButton">MULAI SESI <span aria-hidden="true">↗</span></button>
+        <p class="privacy-note"><span aria-hidden="true">✧</span> Foto tetap di perangkatmu. Tidak perlu akun.</p>
+      </div>
+
+      <div class="hero-art" aria-label="Pratinjau photobooth bertema galaksi">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="planet"></div><span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span>
+        <div class="photo-stack">
+          <article class="sample-photo sample-back"><span>THE LAST<br>LIGHTS OF<br>DECEMBER</span><i>✦ ✧</i></article>
+          <article class="sample-photo sample-front"><div class="sample-star">✧</div><span>one more<br><em>memory</em></span><i>12 · 31 · 26</i></article>
+        </div>
+        <div class="art-caption"><span class="caption-dot"></span> 00:00:01 OF FOREVER</div>
+      </div>
+      <div class="hero-foot"><span>01 — 05</span><span>MAKE THIS MOMENT YOURS</span><span class="scroll-mark">↓</span></div>
+    </section>
+
+    <section class="screen flow-screen hidden" id="choiceScreen">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE NIGHT IS YOURS</p>
+        <h1>Mau mulai dari <em>mana?</em></h1>
+        <p>Pilih jalur yang paling nyaman. Semua menuju kenangan yang sama indahnya.</p>
+      </div>
+      <div class="choice-grid">
+        <button class="choice-card" id="directMode">
+          <span class="choice-icon">✧</span><span class="choice-kicker">FREE POSES</span>
+          <strong>Langsung Foto</strong><span class="choice-description">Ambil 5 pose bebas sekarang, pilih frame dan edit setelahnya.</span>
+          <span class="choice-checks">✓ &nbsp;5 pose bebas<br>✓ &nbsp;Semua filter live<br>✓ &nbsp;Pilih frame di editor</span>
+          <span class="choice-action">MULAI FOTO <b>↗</b></span>
+        </button>
+        <button class="choice-card recommended" id="frameMode">
+          <span class="recommended-label">A LITTLE GUIDANCE</span><span class="choice-icon">☾</span><span class="choice-kicker">FRAME FIRST</span>
+          <strong>Pilih Frame Dulu</strong><span class="choice-description">Pilih bingkai lebih dulu, lalu foto dengan panduan slot di kamera.</span>
+          <span class="choice-checks">✓ &nbsp;Panduan posisi di kamera<br>✓ &nbsp;Foto sesuai jumlah slot<br>✓ &nbsp;Frame terpasang otomatis</span>
+          <span class="choice-action">PILIH BINGKAI <b>↗</b></span>
+        </button>
+      </div>
+      <button class="text-button" data-go-home>← Kembali ke beranda</button>
+      <p class="center-note">✧ &nbsp;Tanpa akun. Foto tetap di perangkatmu.</p>
+    </section>
+
+    <section class="screen flow-screen hidden" id="frameScreen">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PICK YOUR CONSTELLATION</p>
+        <h1>Pilih <em>bingkai.</em></h1>
+        <p>Setiap bingkai punya ceritanya sendiri. Kamu selalu bisa menggantinya nanti.</p>
+      </div>
+      <div class="frame-picker">
+        <button class="frame-choice active" data-frame="stardust">
+          <span class="frame-preview frame-stardust"><i>✦</i><b>your<br>moment</b><small>DECEMBER 2026</small></span>
+          <strong>Stardust</strong><small>3 FOTO · GOLDEN HOUR</small>
+        </button>
+        <button class="frame-choice" data-frame="aurora">
+          <span class="frame-preview frame-aurora"><i>☾</i><b>under the<br>same sky</b><small>ENDLESS SUMMER</small></span>
+          <strong>Aurora</strong><small>4 FOTO · NORTHERN LIGHT</small>
+        </button>
+        <button class="frame-choice" data-frame="nebula">
+          <span class="frame-preview frame-nebula"><i>✧</i><b>made of<br>starlight</b><small>YEAR IN REVIEW</small></span>
+          <strong>Nebula</strong><small>5 FOTO · DEEP SPACE</small>
+        </button>
+        <button class="frame-choice" data-frame="moonlight">
+          <span class="frame-preview frame-moonlight"><i>✦</i><b>one last<br>dance</b><small>31 · 12 · 2026</small></span>
+          <strong>Moonlight</strong><small>3 FOTO · MIDNIGHT BLUE</small>
+        </button>
+      </div>
+      <div class="flow-actions"><button class="text-button" id="backToChoices">← Kembali</button><button class="button button-primary" id="frameContinue">LANJUT KE KAMERA <span>↗</span></button></div>
+    </section>
+
+    <section class="screen studio-screen hidden" id="cameraScreen">
+      <div class="studio-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> <span id="cameraStep">01 / YOUR MOMENT, YOUR WAY</span></p><h1>Siap jadi <em>dirimu?</em></h1><p id="cameraHint">5 pose bebas. Pilih efek favoritmu, lalu mulai sesi.</p></div>
+        <button class="text-button" id="cameraBack">← Kembali</button>
+      </div>
+      <div class="studio-grid">
+        <div class="camera-column">
+          <div class="camera-stage" id="cameraStage">
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <div class="camera-overlay"></div>
+            <div class="camera-loading" id="cameraMessage"><span class="loading-star">✧</span><strong>Menunggu izin kamera…</strong><small>Izinkan akses kamera di browser untuk mulai.</small></div>
+            <div class="countdown hidden" id="countdown" aria-live="polite"></div>
+            <div class="camera-counter"><span id="shotCounter">0 / 5</span><span>✦ &nbsp; LIVE FROM YOUR LITTLE GALAXY</span></div>
+          </div>
+          <div class="camera-toolbar">
+            <button class="tool-button" id="mirrorButton" aria-pressed="true"><span>↔</span> Cermin: ON</button>
+            <button class="tool-button" id="timerButton"><span>◷</span> Timer: 3 dtk</button>
+            <button class="tool-button" id="flipButton"><span>⟳</span> Ganti kamera</button>
+            <button class="tool-button record-button" id="recordButton"><span>●</span> Rekam klip</button>
+          </div>
+          <div class="filter-section">
+            <div class="filter-title"><span>LIVE FILTERS</span><small>Pilih suasana favoritmu</small></div>
+            <div class="filters" id="cameraFilters"></div>
+          </div>
+          <div class="capture-row">
+            <div class="capture-progress" id="captureProgress"><span>5 FOTO + LIVE CLIPS</span><small>3 detik hitung mundur / pose</small></div>
+            <button class="shutter" id="shutterButton" aria-label="Ambil foto"><span></span></button>
+            <button class="camera-tip" id="cameraHelp" aria-label="Bantuan kamera">?</button>
+          </div>
+          <p class="camera-error hidden" id="cameraError" role="alert"></p>
+        </div>
+        <aside class="session-side">
+          <p class="side-label">YOUR LITTLE MOMENTS</p><div class="shot-list" id="shotList"></div>
+          <p class="side-tip">Ambil satu pose, lalu satu lagi. Kenangan terbaik tidak harus sempurna.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen editor-screen hidden" id="editorScreen">
+      <div class="studio-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> 02 / YOUR YEAR, FRAMED</p><h1>Semua <em>cerita kecilmu.</em></h1><p>Atur suasana, tambahkan kilau, lalu bawa pulang kenanganmu.</p></div>
+        <button class="text-button" id="retakeButton">↶ Ambil ulang</button>
+      </div>
+      <div class="editor-grid">
+        <div class="preview-wrap"><canvas id="resultCanvas" aria-label="Pratinjau bingkai foto"></canvas></div>
+        <div class="editor-controls">
+          <section class="edit-group"><h2>01 <span>FRAME</span></h2><div class="editor-frames" id="editorFrames"></div></section>
+          <section class="edit-group"><h2>02 <span>FILTER</span></h2><div class="editor-filters" id="editorFilters"></div></section>
+          <section class="edit-group"><h2>03 <span>ADD A LITTLE MAGIC</span></h2><div class="sticker-list" id="stickerList">
+            <button data-sticker="✦" aria-label="Tambahkan stiker bintang">✦</button><button data-sticker="☾" aria-label="Tambahkan stiker bulan">☾</button><button data-sticker="♡" aria-label="Tambahkan stiker hati">♡</button><button data-sticker="✧" aria-label="Tambahkan stiker kilau">✧</button><button data-sticker="2026" aria-label="Tambahkan stiker tahun 2026">2026</button>
+          </div></section>
+          <div class="download-actions"><button class="button button-primary" id="downloadButton">UNDUH FOTO <span>↓</span></button><button class="button button-secondary" id="gifButton">BUAT GIF <span>✦</span></button><button class="button button-secondary" id="downloadClipButton" disabled>UNDUH KLIP <span>↓</span></button></div>
+          <p class="editor-privacy">✧ &nbsp;Foto hanya dikirim ke aplikasi ini saat membuat GIF. Tidak ada layanan pihak ketiga.</p>
+          <p class="camera-error hidden" id="gifError" role="alert"></p>
+        </div>
+      </div>
+      <div class="editor-bottom"><div id="photoStrip" class="photo-strip"></div><button class="text-button" id="newSessionButton">Mulai sesi baru ↗</button></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>✦ &nbsp;STARS PHOTOBOOTH</span><span>END OF YEAR, IN ANOTHER UNIVERSE.</span><span>MADE OF LITTLE MOMENTS</span></footer>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
