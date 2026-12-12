@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090a1a">
-  <meta name="description" content="StarsPhotobooth — simpan momen akhir tahunmu di antara bintang-bintang.">
-  <title>StarsPhotobooth — A little galaxy of memories</title>
+  <meta name="description" content="Stars Photobooth — Milky Way, aesthetic, retro, Christmas, and End of Year 2026 photo frames.">
+  <title>Stars Photobooth — Milky Way Photo Experience 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -25,9 +25,9 @@
   <main>
     <section class="screen hero-screen" id="homeScreen">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> A YEAR WORTH REMEMBERING</p>
-        <h1>One last look<br>at <em>the stars.</em></h1>
-        <p class="hero-intro">Sebelum tahun ini jadi kenangan, abadikan semua cerita kecilmu. Satu jepretan, satu rasi bintang, selamanya milikmu.</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> MILKY WAY PHOTO EXPERIENCE · 2026</p>
+        <h1>Your moment<br>in the <em>universe.</em></h1>
+        <p class="hero-intro">Masuk ke galaksi kecilmu. Abadikan tawa, persahabatan, dan cerita akhir tahun dalam frame yang bisa kamu pilih sesukamu.</p>
         <div class="feature-list" aria-label="Fitur photobooth">
           <span><i>✧</i> Foto</span><span><i>✧</i> Bingkai</span><span><i>✧</i> Filter</span>
           <span><i>✧</i> Stiker</span><span><i>✧</i> GIF & video</span><span><i>✧</i> Unduh</span>
@@ -41,7 +41,7 @@
         <div class="planet"></div><span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span>
         <div class="photo-stack">
           <article class="sample-photo sample-back"><span>THE LAST<br>LIGHTS OF<br>DECEMBER</span><i>✦ ✧</i></article>
-          <article class="sample-photo sample-front"><div class="sample-star">✧</div><span>one more<br><em>memory</em></span><i>12 · 31 · 26</i></article>
+          <article class="sample-photo sample-front"><img class="hero-christmas-frame" src="/assets/frames/merry-christmas-2026.png" alt="Merry Christmas 2026 photo booth frame"><span class="hero-frame-caption">STARS PHOTOBOOTH<br><b>MERRY CHRISTMAS 2026</b></span></article>
         </div>
         <div class="art-caption"><span class="caption-dot"></span> 00:00:01 OF FOREVER</div>
       </div>
@@ -72,31 +72,46 @@
       <p class="center-note">✧ &nbsp;Tanpa akun. Foto tetap di perangkatmu.</p>
     </section>
 
-    <section class="screen flow-screen hidden" id="frameScreen">
-      <div class="section-heading">
-        <p class="eyebrow"><span class="eyebrow-line"></span> PICK YOUR CONSTELLATION</p>
-        <h1>Pilih <em>bingkai.</em></h1>
-        <p>Setiap bingkai punya ceritanya sendiri. Kamu selalu bisa menggantinya nanti.</p>
+    <section class="screen flow-screen frame-screen hidden" id="frameScreen">
+      <div class="frame-topbar">
+        <button class="text-button" id="backToChoices">← Kembali</button>
+        <div class="frame-page-title">
+          <p class="eyebrow"><span class="eyebrow-line"></span> 28 DESAIN · 6 KATEGORI</p>
+          <h1>Pilih <em>bingkaimu.</em></h1>
+        </div>
+        <button class="button button-primary" id="frameContinue">KE KAMERA <span>↗</span></button>
       </div>
-      <div class="frame-picker">
-        <button class="frame-choice active" data-frame="stardust">
-          <span class="frame-preview frame-stardust"><i>✦</i><b>your<br>moment</b><small>DECEMBER 2026</small></span>
-          <strong>Stardust</strong><small>3 FOTO · GOLDEN HOUR</small>
-        </button>
-        <button class="frame-choice" data-frame="aurora">
-          <span class="frame-preview frame-aurora"><i>☾</i><b>under the<br>same sky</b><small>ENDLESS SUMMER</small></span>
-          <strong>Aurora</strong><small>4 FOTO · NORTHERN LIGHT</small>
-        </button>
-        <button class="frame-choice" data-frame="nebula">
-          <span class="frame-preview frame-nebula"><i>✧</i><b>made of<br>starlight</b><small>YEAR IN REVIEW</small></span>
-          <strong>Nebula</strong><small>5 FOTO · DEEP SPACE</small>
-        </button>
-        <button class="frame-choice" data-frame="moonlight">
-          <span class="frame-preview frame-moonlight"><i>✦</i><b>one last<br>dance</b><small>31 · 12 · 2026</small></span>
-          <strong>Moonlight</strong><small>3 FOTO · MIDNIGHT BLUE</small>
-        </button>
+      <div class="frame-browser">
+        <div class="frame-catalog">
+          <div class="frame-tools">
+            <label class="frame-search-wrap"><span>⌕</span><input id="frameSearch" type="search" placeholder="Cari bingkai..." autocomplete="off"></label>
+          </div>
+          <div class="frame-categories" aria-label="Filter kategori frame">
+            <button type="button" class="active" data-frame-category="All" aria-pressed="true">Semua</button>
+            <button type="button" data-frame-category="Galaxy" aria-pressed="false">Galaxy</button>
+            <button type="button" data-frame-category="Aesthetic" aria-pressed="false">Aesthetic</button>
+            <button type="button" data-frame-category="Friends" aria-pressed="false">Friends</button>
+            <button type="button" data-frame-category="Retro" aria-pressed="false">Retro</button>
+            <button type="button" data-frame-category="End Year" aria-pressed="false">End Year</button>
+            <button type="button" data-frame-category="Christmas" aria-pressed="false">Christmas</button>
+          </div>
+          <p class="frame-count">PILIH DARI 28 DESAIN FRAME · CHRISTMAS FEATURE: 1 FOTO PORTRAIT</p>
+          <div class="frame-picker" aria-live="polite"></div>
+          <p class="frame-empty hidden">Frame tidak ditemukan. Coba kata kunci atau kategori lain.</p>
+        </div>
+        <aside class="frame-detail-panel" aria-live="polite">
+          <div class="frame-detail-visual" id="frameDetailVisual"></div>
+          <div class="frame-detail-copy">
+            <p class="frame-detail-category" id="frameDetailCategory"></p>
+            <h2 id="frameDetailName"></h2>
+            <p id="frameDetailDescription"></p>
+            <div class="frame-detail-meta" id="frameDetailMeta"></div>
+            <p class="frame-detail-tip">Nomor pada pratinjau menunjukkan urutan pose saat sesi foto.</p>
+          </div>
+          <button class="button button-primary frame-detail-continue" id="frameContinueAside">LANJUT KE KAMERA <span>↗</span></button>
+          <button class="text-button frame-skip" id="frameSkip">Lewati — pilih frame nanti di editor</button>
+        </aside>
       </div>
-      <div class="flow-actions"><button class="text-button" id="backToChoices">← Kembali</button><button class="button button-primary" id="frameContinue">LANJUT KE KAMERA <span>↗</span></button></div>
     </section>
 
     <section class="screen studio-screen hidden" id="cameraScreen">
@@ -143,12 +158,24 @@
         <button class="text-button" id="retakeButton">↶ Ambil ulang</button>
       </div>
       <div class="editor-grid">
-        <div class="preview-wrap"><canvas id="resultCanvas" aria-label="Pratinjau bingkai foto"></canvas></div>
+        <div class="preview-wrap">
+          <div class="preview-heading"><span>PRATINJAU HASIL</span><strong id="editorFrameName"></strong></div>
+          <canvas id="resultCanvas" aria-label="Pratinjau bingkai foto"></canvas>
+          <p class="preview-caption">Perubahan frame, filter, dan stiker tampil langsung di sini.</p>
+        </div>
         <div class="editor-controls">
-          <section class="edit-group"><h2>01 <span>FRAME</span></h2><div class="editor-frames" id="editorFrames"></div></section>
-          <section class="edit-group"><h2>02 <span>FILTER</span></h2><div class="editor-filters" id="editorFilters"></div></section>
-          <section class="edit-group"><h2>03 <span>ADD A LITTLE MAGIC</span></h2><div class="sticker-list" id="stickerList">
-            <button data-sticker="✦" aria-label="Tambahkan stiker bintang">✦</button><button data-sticker="☾" aria-label="Tambahkan stiker bulan">☾</button><button data-sticker="♡" aria-label="Tambahkan stiker hati">♡</button><button data-sticker="✧" aria-label="Tambahkan stiker kilau">✧</button><button data-sticker="2026" aria-label="Tambahkan stiker tahun 2026">2026</button>
+          <section class="edit-group"><h2>01 <span>PILIH FRAME</span></h2><div class="editor-frames" id="editorFrames"></div></section>
+          <section class="edit-group photo-adjust-group">
+            <h2>02 <span>SESUAIKAN FOTO</span></h2>
+            <p class="adjustment-hint" id="selectedPhotoLabel">Pilih foto dari strip di bawah.</p>
+            <label class="adjustment-control"><span>Zoom <output id="photoZoomValue">100%</output></span><input id="photoZoom" type="range" min="1" max="2.5" step="0.05" value="1"></label>
+            <label class="adjustment-control"><span>Geser horizontal <output id="photoOffsetXValue">0%</output></span><input id="photoOffsetX" type="range" min="-100" max="100" step="1" value="0"></label>
+            <label class="adjustment-control"><span>Geser vertikal <output id="photoOffsetYValue">0%</output></span><input id="photoOffsetY" type="range" min="-100" max="100" step="1" value="0"></label>
+            <button class="tool-button reset-adjustment" id="resetPhotoAdjustment" type="button">Atur ulang foto ini</button>
+          </section>
+          <section class="edit-group"><h2>03 <span>FILTER FOTO</span></h2><div class="editor-filters" id="editorFilters"></div></section>
+          <section class="edit-group"><h2>04 <span>STIKER LUCU</span></h2><div class="sticker-list" id="stickerList">
+            <button data-sticker="💖" aria-label="Tambahkan stiker hati pink">💖</button><button data-sticker="🌸" aria-label="Tambahkan stiker bunga">🌸</button><button data-sticker="🐰" aria-label="Tambahkan stiker kelinci">🐰</button><button data-sticker="🧸" aria-label="Tambahkan stiker boneka beruang">🧸</button><button data-sticker="🌈" aria-label="Tambahkan stiker pelangi">🌈</button><button data-sticker="🍓" aria-label="Tambahkan stiker stroberi">🍓</button><button data-sticker="🐱" aria-label="Tambahkan stiker kucing">🐱</button><button data-sticker="🦋" aria-label="Tambahkan stiker kupu-kupu">🦋</button><button data-sticker="🎀" aria-label="Tambahkan stiker pita">🎀</button><button data-sticker="✨" aria-label="Tambahkan stiker kilau">✨</button><button data-sticker="❄" aria-label="Tambahkan stiker salju">❄</button><button data-sticker="🎄" aria-label="Tambahkan stiker pohon Natal">🎄</button>
           </div></section>
           <div class="download-actions"><button class="button button-primary" id="downloadButton">UNDUH FOTO <span>↓</span></button><button class="button button-secondary" id="gifButton">BUAT GIF <span>✦</span></button><button class="button button-secondary" id="downloadClipButton" disabled>UNDUH KLIP <span>↓</span></button><button class="button button-secondary" id="shareButton">BUAT QR GRATIS <span>▦</span></button></div>
           <p class="editor-privacy">✧ &nbsp;Unduh gratis tanpa pembayaran. Foto baru diunggah ke Vercel Blob jika kamu memilih membuat QR; siapa pun yang memegang QR dapat melihatnya.</p>
@@ -156,7 +183,7 @@
           <p class="camera-error hidden" id="shareError" role="alert"></p>
         </div>
       </div>
-      <div class="editor-bottom"><div id="photoStrip" class="photo-strip"></div><button class="text-button" id="newSessionButton">Mulai sesi baru ↗</button></div>
+      <div class="editor-bottom"><div><p class="side-label">PILIH FOTO UNTUK DISESUAIKAN</p><div id="photoStrip" class="photo-strip" aria-label="Pilih foto yang ingin disesuaikan"></div></div><button class="text-button" id="newSessionButton">Mulai sesi baru ↗</button></div>
     </section>
   </main>
   <dialog class="share-dialog" id="shareDialog" aria-labelledby="shareTitle">

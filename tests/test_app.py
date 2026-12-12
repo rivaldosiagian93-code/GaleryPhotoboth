@@ -24,6 +24,20 @@ class PhotoboothAppTests(unittest.TestCase):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"StarsPhotobooth", response.data)
+        self.assertIn(b'id="frameSearch"', response.data)
+        self.assertIn(b'data-frame-category="Christmas"', response.data)
+        self.assertIn(b'id="frameDetailVisual"', response.data)
+        self.assertIn(b'id="frameContinueAside"', response.data)
+        self.assertIn(b'id="editorFrameName"', response.data)
+        self.assertIn(b'id="photoZoom"', response.data)
+        self.assertIn(b'id="photoOffsetX"', response.data)
+        self.assertIn('data-sticker="🐰"'.encode("utf-8"), response.data)
+
+    def test_christmas_frame_asset_is_available(self):
+        response = self.client.get("/assets/frames/merry-christmas-2026.png")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.mimetype, "image/png")
+        response.close()
 
     def test_gif_endpoint_creates_animation_from_two_photos(self):
         response = self.client.post(
