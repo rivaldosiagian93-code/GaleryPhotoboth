@@ -76,7 +76,7 @@
       <div class="frame-topbar">
         <button class="text-button" id="backToChoices">← Kembali</button>
         <div class="frame-page-title">
-          <p class="eyebrow"><span class="eyebrow-line"></span> 28 DESAIN · 6 KATEGORI</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> 38 DESAIN · 7 KATEGORI</p>
           <h1>Pilih <em>bingkaimu.</em></h1>
         </div>
         <button class="button button-primary" id="frameContinue">KE KAMERA <span>↗</span></button>
@@ -88,6 +88,7 @@
           </div>
           <div class="frame-categories" aria-label="Filter kategori frame">
             <button type="button" class="active" data-frame-category="All" aria-pressed="true">Semua</button>
+            <button type="button" data-frame-category="Popular 2026" aria-pressed="false">Popular 2026</button>
             <button type="button" data-frame-category="Galaxy" aria-pressed="false">Galaxy</button>
             <button type="button" data-frame-category="Aesthetic" aria-pressed="false">Aesthetic</button>
             <button type="button" data-frame-category="Friends" aria-pressed="false">Friends</button>
@@ -95,7 +96,7 @@
             <button type="button" data-frame-category="End Year" aria-pressed="false">End Year</button>
             <button type="button" data-frame-category="Christmas" aria-pressed="false">Christmas</button>
           </div>
-          <p class="frame-count">PILIH DARI 28 DESAIN FRAME · CHRISTMAS FEATURE: 1 FOTO PORTRAIT</p>
+          <p class="frame-count">PILIH DARI 38 DESAIN FRAME · TERMASUK 10 FRAME POPULAR 2026 & PORTRAIT</p>
           <div class="frame-picker" aria-live="polite"></div>
           <p class="frame-empty hidden">Frame tidak ditemukan. Coba kata kunci atau kategori lain.</p>
         </div>
@@ -161,6 +162,7 @@
         <div class="preview-wrap">
           <div class="preview-heading"><span>PRATINJAU HASIL</span><strong id="editorFrameName"></strong></div>
           <canvas id="resultCanvas" aria-label="Pratinjau bingkai foto"></canvas>
+          <div class="sticker-selection-marker hidden" id="stickerSelectionMarker" aria-hidden="true"></div>
           <p class="preview-caption">Perubahan frame, filter, dan stiker tampil langsung di sini.</p>
         </div>
         <div class="editor-controls">
@@ -176,7 +178,7 @@
           <section class="edit-group"><h2>03 <span>FILTER FOTO</span></h2><div class="editor-filters" id="editorFilters"></div></section>
           <section class="edit-group"><h2>04 <span>STIKER LUCU</span></h2><div class="sticker-list" id="stickerList">
             <button data-sticker="💖" aria-label="Tambahkan stiker hati pink">💖</button><button data-sticker="🌸" aria-label="Tambahkan stiker bunga">🌸</button><button data-sticker="🐰" aria-label="Tambahkan stiker kelinci">🐰</button><button data-sticker="🧸" aria-label="Tambahkan stiker boneka beruang">🧸</button><button data-sticker="🌈" aria-label="Tambahkan stiker pelangi">🌈</button><button data-sticker="🍓" aria-label="Tambahkan stiker stroberi">🍓</button><button data-sticker="🐱" aria-label="Tambahkan stiker kucing">🐱</button><button data-sticker="🦋" aria-label="Tambahkan stiker kupu-kupu">🦋</button><button data-sticker="🎀" aria-label="Tambahkan stiker pita">🎀</button><button data-sticker="✨" aria-label="Tambahkan stiker kilau">✨</button><button data-sticker="❄" aria-label="Tambahkan stiker salju">❄</button><button data-sticker="🎄" aria-label="Tambahkan stiker pohon Natal">🎄</button>
-          </div></section>
+          </div><p class="sticker-instructions" id="stickerInstructions" aria-live="polite">Klik stiker di pratinjau lalu seret untuk mengatur posisinya.</p></section>
           <div class="download-actions"><button class="button button-primary" id="downloadButton">UNDUH FOTO <span>↓</span></button><button class="button button-secondary" id="gifButton">BUAT GIF <span>✦</span></button><button class="button button-secondary" id="downloadClipButton" disabled>UNDUH KLIP <span>↓</span></button><button class="button button-secondary" id="shareButton">BUAT QR GRATIS <span>▦</span></button></div>
           <p class="editor-privacy">✧ &nbsp;Unduh gratis tanpa pembayaran. Foto baru diunggah ke Vercel Blob jika kamu memilih membuat QR; siapa pun yang memegang QR dapat melihatnya.</p>
           <p class="camera-error hidden" id="gifError" role="alert"></p>

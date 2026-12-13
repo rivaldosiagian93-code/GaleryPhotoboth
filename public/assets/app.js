@@ -7,6 +7,16 @@ const screens = {
 };
 
 const frameInfo = {
+  receipt: { name: "Thermal Receipt", slots: 4, background: "#f4f1ea", accent: "#1d1d1b", line: "#8a857c", text: "#181816", subtext: "#5e5b54", category: "Popular 2026", tagline: "total: priceless", variant: "receipt", icon: "▤" },
+  newspaper: { name: "Daily Chronicle", slots: 3, background: "#efe7d6", accent: "#6e2222", line: "#2b2620", text: "#1c1915", subtext: "#575046", category: "Popular 2026", tagline: "the daily stars", variant: "newspaper", icon: "❖" },
+  chrome: { name: "Y2K Chrome", slots: 4, background: "#171b26", accent: "#88e6ff", line: "#dce6f5", text: "#f2f7ff", subtext: "#b7c9e2", category: "Popular 2026", tagline: "cyber starlight", variant: "chrome", icon: "★" },
+  auraglow: { name: "Aura Glow", slots: 4, background: "#1c142e", accent: "#ffb4d6", line: "#c7a8ff", text: "#fff4fb", subtext: "#e2c9f5", category: "Popular 2026", tagline: "your energy today", variant: "aura", icon: "◎" },
+  filmroll: { name: "35mm Film Roll", slots: 4, background: "#141312", accent: "#f2b85c", line: "#e8decb", text: "#f7efe0", subtext: "#d3bfa0", category: "Popular 2026", tagline: "kodak moments", variant: "film", icon: "▥" },
+  cherryclub: { name: "Cherry Cola", slots: 3, background: "#460f1c", accent: "#fbe9d7", line: "#e39aa5", text: "#fff1e6", subtext: "#f0c2c9", category: "Popular 2026", tagline: "sweet & iconic", variant: "cherry", icon: "♥" },
+  matchaclub: { name: "Matcha Cream", slots: 3, background: "#ebe4d3", accent: "#395234", line: "#7e9972", text: "#263822", subtext: "#5b7053", category: "Popular 2026", tagline: "slow mornings", variant: "matcha", icon: "❀" },
+  wrapped26: { name: "2026 Wrapped", slots: 5, background: "#14163a", accent: "#c9ff76", line: "#ff7eb6", text: "#ffffff", subtext: "#c9d4ff", category: "Popular 2026", tagline: "top memories", variant: "wrapped", icon: "✦" },
+  digicam: { name: "2000s Digicam", slots: 4, background: "#191d23", accent: "#86f7d6", line: "#6a768a", text: "#eef6f4", subtext: "#9cd6c5", category: "Popular 2026", tagline: "2026.12.13 rec", variant: "digicam", icon: "◉" },
+  photocard: { name: "Idol Photocard", slots: 1, background: "#f2ebfb", accent: "#563b87", line: "#b59ae6", text: "#2b1d45", subtext: "#6c5694", category: "Popular 2026", tagline: "limited edition", variant: "photocard", icon: "◈" },
   stardust: { name: "Stardust", slots: 3, background: "#201d36", accent: "#efcf97", line: "#d9c28f", category: "Galaxy", tagline: "your moment" },
   aurora: { name: "Aurora", slots: 4, background: "#132e37", accent: "#b7d7ca", line: "#98c8bd", category: "Galaxy", tagline: "under the same sky" },
   nebula: { name: "Nebula", slots: 5, background: "#291d38", accent: "#e5c0ef", line: "#c496d2", category: "Galaxy", tagline: "made of starlight" },
@@ -15,7 +25,7 @@ const frameInfo = {
   cosmicdust: { name: "Cosmic Dust", slots: 3, background: "#251a3a", accent: "#e5b9e9", line: "#bb8bd1", category: "Galaxy", tagline: "dust to stardust" },
   purplehaze: { name: "Purple Haze", slots: 4, background: "#2b1744", accent: "#e7c8ff", line: "#bd8be8", category: "Galaxy", tagline: "a purple kind of night" },
   stargazer: { name: "Stargazer", slots: 5, background: "#101d37", accent: "#b9d9f4", line: "#83b5df", category: "Galaxy", tagline: "wish upon a star" },
-  polaroid: { name: "Polaroid Days", slots: 3, background: "#eee7dc", accent: "#554766", line: "#b9a9c4", category: "Aesthetic", tagline: "little things matter" },
+  polaroid: { name: "Polaroid Days", slots: 3, background: "#eee7dc", accent: "#554766", line: "#b9a9c4", text: "#3b2f4a", subtext: "#6f627e", category: "Aesthetic", tagline: "little things matter" },
   softpink: { name: "Soft Pink", slots: 4, background: "#4a263f", accent: "#ffd6e8", line: "#e8a9c9", category: "Aesthetic", tagline: "pretty little memories" },
   coquette: { name: "Coquette", slots: 3, background: "#49283f", accent: "#ffe0ed", line: "#e8b7cf", category: "Aesthetic", tagline: "made with love" },
   minimal: { name: "Minimal Muse", slots: 4, background: "#25252e", accent: "#f1eee8", line: "#aaa5a0", category: "Aesthetic", tagline: "less, but lovely" },
@@ -69,6 +79,10 @@ let mirror = true;
 let facingMode = "user";
 let shots = [];
 let stickers = [];
+let selectedStickerId = null;
+let draggingStickerId = null;
+let stickerSequence = 0;
+let previewRenderScheduled = false;
 let captureBusy = false;
 
 function showScreen(name) {
@@ -169,6 +183,14 @@ function selectFilter(index) {
   document.querySelectorAll(".editor-filter").forEach((button, position) => button.classList.toggle("active", position === index));
 }
 
+function getFrameIcon(frame) {
+  if (frame.icon) return frame.icon;
+  if (frame.category === "Christmas") return "❄";
+  if (frame.category === "End Year") return "✦";
+  if (frame.category === "Retro") return "▣";
+  return "✧";
+}
+
 function renderFrameChoices(container, selected, compact = false) {
   const search = compact ? "" : document.querySelector("#frameSearch")?.value.trim().toLowerCase() || "";
   const category = compact ? "All" : chosenCategory;
@@ -186,13 +208,18 @@ function renderFrameChoices(container, selected, compact = false) {
     } else {
       const sample = document.createElement("span");
       sample.className = `frame-preview frame-${key}`;
-      sample.style.background = `radial-gradient(ellipse at 50% 35%, ${frame.accent}55, transparent 52%), ${frame.background}`;
-      sample.style.color = frame.accent;
+      sample.dataset.variant = frame.variant || "default";
+      sample.style.setProperty("--frame-bg", frame.background);
+      sample.style.setProperty("--frame-accent", frame.accent);
+      sample.style.setProperty("--frame-line", frame.line);
+      sample.style.background = `radial-gradient(ellipse at 50% 35%, ${frame.accent}3a, transparent 56%), ${frame.background}`;
+      sample.style.color = frame.text || frame.accent;
       if (key === "christmas") {
         sample.classList.add("frame-christmas");
         sample.innerHTML = `<img src="/assets/frames/merry-christmas-2026.png" alt="Frame Merry Christmas 2026"><span class="frame-christmas-label">MERRY CHRISTMAS<br><b>2026</b></span>`;
       } else {
-        sample.innerHTML = `<i>${frame.category === "Christmas" ? "❄" : frame.category === "End Year" ? "✦" : frame.category === "Retro" ? "▣" : "✧"}</i><b>${frame.tagline}</b><small>${frame.slots} PHOTO STRIP</small>`;
+        const slotLabel = frame.slots === 1 ? "1 PHOTO PORTRAIT" : `${frame.slots} PHOTO STRIP`;
+        sample.innerHTML = `<i>${getFrameIcon(frame)}</i><b>${frame.tagline}</b><small>${slotLabel}</small>`;
       }
       const name = document.createElement("strong");
       name.textContent = frame.name;
@@ -219,9 +246,11 @@ function renderFrameDetails(key) {
   const frame = frameInfo[key];
   const preview = document.querySelector("#frameDetailVisual");
   preview.replaceChildren();
+  preview.dataset.variant = frame.variant || "default";
   preview.style.setProperty("--frame-bg", frame.background);
   preview.style.setProperty("--frame-accent", frame.accent);
   preview.style.setProperty("--frame-line", frame.line);
+  preview.style.setProperty("--frame-text", frame.text || frame.accent);
   preview.classList.toggle("single-photo", frame.slots === 1);
 
   const brand = document.createElement("span");
@@ -261,7 +290,9 @@ async function beginSession(mode, frame = chosenFrame) {
   shots = [];
   selectedPhotoIndex = 0;
   stickers = [];
-  stickerButtons.forEach(button => button.classList.remove("active"));
+  selectedStickerId = null;
+  draggingStickerId = null;
+  updateStickerButtons();
   chosenFilter = 0;
   document.querySelector("#shotCounter").textContent = `0 / ${sessionLimit}`;
   document.querySelector("#cameraStep").textContent = mode === "framed" ? "01 / FRAME YOUR MOMENT" : "01 / CAPTURE YOUR DIFFERENCE";
@@ -387,23 +418,88 @@ function drawCoverImage(image, x, y, width, height, adjustment) {
   );
 }
 
-function drawPhotoStickers(photoSlots, accent) {
-  stickers.forEach((sticker, index) => {
-    const slot = photoSlots[index % photoSlots.length];
-    const cycle = Math.floor(index / photoSlots.length);
-    const row = Math.floor(cycle / 2);
-    const onRight = cycle % 2 === 0;
-    const x = onRight ? slot.x + slot.width - 44 : slot.x + 44;
-    const y = Math.min(slot.y + 52 + row * 46, slot.y + slot.height - 18);
+function drawPhotoStickers(width, height, accent) {
+  stickers.forEach(sticker => {
     context.save();
-    context.textAlign = onRight ? "right" : "left";
+    context.textAlign = "center";
+    context.textBaseline = "middle";
     context.font = '38px "Apple Color Emoji", "Segoe UI Emoji", Arial';
     context.fillStyle = accent;
     context.shadowColor = "rgba(0,0,0,.65)";
     context.shadowBlur = 7;
-    context.fillText(sticker, x, y);
+    context.fillText(sticker.symbol, sticker.x * width, sticker.y * height);
     context.restore();
   });
+}
+
+function getStickerPosition() {
+  if (chosenFrame === "christmas" || chosenFrame === "photocard") return { x: .5, y: .5 };
+  const slotTop = 166 + selectedPhotoIndex * 440;
+  return {
+    x: .5,
+    y: (slotTop + 208) / canvas.height
+  };
+}
+
+function updateStickerButtons() {
+  stickerButtons.forEach(button => {
+    const active = stickers.some(sticker => sticker.symbol === button.dataset.sticker);
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  const selectedSticker = stickers.find(sticker => sticker.id === selectedStickerId);
+  document.querySelector("#stickerInstructions").textContent = selectedSticker
+    ? `Stiker ${selectedSticker.symbol} dipilih. Seret ke posisi mana saja di seluruh frame.`
+    : "Klik stiker di pratinjau lalu seret ke posisi mana saja di seluruh frame.";
+  updateStickerMarker();
+}
+
+function updateStickerMarker() {
+  const marker = document.querySelector("#stickerSelectionMarker");
+  const sticker = stickers.find(item => item.id === selectedStickerId);
+  const canvasBounds = canvas.getBoundingClientRect();
+  if (!sticker || !canvasBounds.width) {
+    marker.classList.add("hidden");
+    return;
+  }
+  const wrapperBounds = canvas.parentElement.getBoundingClientRect();
+  marker.style.left = `${canvasBounds.left - wrapperBounds.left + sticker.x * canvasBounds.width}px`;
+  marker.style.top = `${canvasBounds.top - wrapperBounds.top + sticker.y * canvasBounds.height}px`;
+  marker.classList.remove("hidden");
+}
+
+function schedulePreviewRender() {
+  if (previewRenderScheduled) return;
+  previewRenderScheduled = true;
+  window.requestAnimationFrame(() => {
+    previewRenderScheduled = false;
+    renderPreview();
+  });
+}
+
+function getCanvasPoint(event) {
+  const bounds = canvas.getBoundingClientRect();
+  return {
+    x: (event.clientX - bounds.left) * canvas.width / bounds.width,
+    y: (event.clientY - bounds.top) * canvas.height / bounds.height
+  };
+}
+
+function findStickerAt(point) {
+  const hitRadius = 34 * canvas.width / 720;
+  for (let index = stickers.length - 1; index >= 0; index -= 1) {
+    const sticker = stickers[index];
+    const x = sticker.x * canvas.width;
+    const y = sticker.y * canvas.height;
+    if (Math.hypot(point.x - x, point.y - y) <= hitRadius) return sticker;
+  }
+  return null;
+}
+
+function moveSticker(sticker, point) {
+  const margin = 26 * canvas.width / 720;
+  sticker.x = Math.min(canvas.width - margin, Math.max(margin, point.x)) / canvas.width;
+  sticker.y = Math.min(canvas.height - margin, Math.max(margin, point.y)) / canvas.height;
 }
 
 function updatePhotoAdjustmentControls() {
@@ -422,6 +518,7 @@ function updatePhotoAdjustmentControls() {
     button.classList.toggle("active", selected);
     button.setAttribute("aria-pressed", String(selected));
   });
+  updateStickerButtons();
 }
 
 function updateSelectedPhotoAdjustment(key, value) {
@@ -430,6 +527,320 @@ function updateSelectedPhotoAdjustment(key, value) {
   getPhotoAdjustment(shot)[key] = Number(value);
   updatePhotoAdjustmentControls();
   renderPreview();
+}
+
+function drawBarcode(x, y, width, height, color) {
+  context.save();
+  context.fillStyle = color;
+  let cursor = x;
+  let index = 0;
+  while (cursor < x + width) {
+    const barWidth = (index % 5 === 0 ? 5 : index % 3 === 0 ? 3 : 2);
+    const gap = (index % 4 === 0 ? 4 : 2);
+    if (cursor + barWidth <= x + width) {
+      context.fillRect(cursor, y, barWidth, height);
+    }
+    cursor += barWidth + gap;
+    index += 1;
+  }
+  context.restore();
+}
+
+function drawFilmSprockets(width, height, color) {
+  context.save();
+  context.fillStyle = color;
+  context.globalAlpha = .86;
+  for (let y = 32; y < height - 42; y += 54) {
+    context.fillRect(10, y, 14, 24);
+    context.fillRect(width - 24, y, 14, 24);
+  }
+  context.restore();
+}
+
+function drawCornerBrackets(x, y, width, height, color, length = 18) {
+  context.save();
+  context.strokeStyle = color;
+  context.lineWidth = 2.5;
+  const corners = [
+    [x, y + length, x, y, x + length, y],
+    [x + width - length, y, x + width, y, x + width, y + length],
+    [x, y + height - length, x, y + height, x + length, y + height],
+    [x + width - length, y + height, x + width, y + height, x + width, y + height - length]
+  ];
+  corners.forEach(([x1, y1, x2, y2, x3, y3]) => {
+    context.beginPath();
+    context.moveTo(x1, y1);
+    context.lineTo(x2, y2);
+    context.lineTo(x3, y3);
+    context.stroke();
+  });
+  context.restore();
+}
+
+function drawAuraBackdrop(width, height) {
+  const blobs = [
+    [width * .24, height * .22, 340, "rgba(255, 134, 182, .42)"],
+    [width * .78, height * .46, 360, "rgba(143, 128, 255, .4)"],
+    [width * .32, height * .78, 360, "rgba(255, 200, 145, .36)"]
+  ];
+  blobs.forEach(([cx, cy, radius, color]) => {
+    const grad = context.createRadialGradient(cx, cy, 12, cx, cy, radius);
+    grad.addColorStop(0, color);
+    grad.addColorStop(1, "rgba(28, 20, 46, 0)");
+    context.fillStyle = grad;
+    context.fillRect(0, 0, width, height);
+  });
+}
+
+function drawFrameBackdrop(frame, width, height) {
+  const variant = frame.variant || "default";
+  context.fillStyle = frame.background;
+  context.fillRect(0, 0, width, height);
+
+  if (variant === "aura") {
+    drawAuraBackdrop(width, height);
+  } else if (variant === "chrome") {
+    const sheen = context.createLinearGradient(0, 0, width, height);
+    sheen.addColorStop(0, "rgba(220, 232, 250, .18)");
+    sheen.addColorStop(.5, "rgba(136, 230, 255, .07)");
+    sheen.addColorStop(1, "rgba(220, 232, 250, .18)");
+    context.fillStyle = sheen;
+    context.fillRect(0, 0, width, height);
+  } else if (variant === "wrapped") {
+    const stripe = context.createLinearGradient(0, 0, width, 240);
+    stripe.addColorStop(0, "rgba(255, 126, 182, .35)");
+    stripe.addColorStop(.55, "rgba(122, 118, 255, .24)");
+    stripe.addColorStop(1, "rgba(201, 255, 118, .28)");
+    context.fillStyle = stripe;
+    context.fillRect(0, 0, width, 166);
+    context.fillRect(0, height - 116, width, 116);
+  } else if (variant !== "receipt" && variant !== "newspaper") {
+    const glow = context.createRadialGradient(width / 2, 180, 10, width / 2, 180, 490);
+    glow.addColorStop(0, `${frame.accent}25`);
+    glow.addColorStop(1, `${frame.background}00`);
+    context.fillStyle = glow;
+    context.fillRect(0, 0, width, height);
+  }
+
+  context.save();
+  context.strokeStyle = frame.line;
+  context.globalAlpha = variant === "newspaper" || variant === "matcha" || variant === "cherry" ? .88 : .68;
+  context.lineWidth = variant === "chrome" || variant === "wrapped" ? 3 : 2;
+  if (variant === "receipt") {
+    context.setLineDash([8, 6]);
+    context.strokeRect(20, 20, width - 40, height - 40);
+    context.setLineDash([]);
+  } else if (variant !== "film") {
+    context.strokeRect(18, 18, width - 36, height - 36);
+    if (variant === "newspaper" || variant === "cherry") {
+      context.lineWidth = 1;
+      context.strokeRect(25, 25, width - 50, height - 50);
+    }
+  }
+  context.restore();
+
+  if (variant === "film") {
+    drawFilmSprockets(width, height, "#eae2d3");
+    return;
+  }
+
+  if (variant === "receipt" || variant === "newspaper" || variant === "digicam") {
+    return;
+  }
+
+  for (let index = 0; index < 38; index += 1) {
+    const x = (index * 157 + 43) % width;
+    const y = (index * 283 + 51) % height;
+    context.globalAlpha = .35 + (index % 4) * .12;
+    context.fillStyle = frame.accent;
+    context.beginPath();
+    context.arc(x, y, index % 8 === 0 ? 2 : 1, 0, Math.PI * 2);
+    context.fill();
+  }
+  context.globalAlpha = 1;
+  if (frame.category === "Christmas") {
+    context.save();
+    context.fillStyle = frame.accent;
+    context.globalAlpha = .82;
+    for (let i = 0; i < 28; i += 1) {
+      const x = (i * 97 + 29) % width;
+      const y = (i * 181 + 17) % height;
+      context.beginPath();
+      context.arc(x, y, i % 3 === 0 ? 3 : 1.5, 0, Math.PI * 2);
+      context.fill();
+    }
+    context.restore();
+  }
+}
+
+function drawFrameHeader(frame, width) {
+  const variant = frame.variant || "default";
+  const textColor = frame.text || "#f4eadb";
+  context.save();
+  context.textAlign = "center";
+
+  if (variant === "receipt") {
+    context.fillStyle = textColor;
+    context.font = "bold 26px 'Courier New', monospace";
+    context.fillText("STARS PHOTOBOOTH RECEIPT", width / 2, 66);
+    context.fillStyle = frame.subtext || textColor;
+    context.font = "14px 'Courier New', monospace";
+    context.fillText("ORD #2026-1213  ·  CASHIER: GALAXY", width / 2, 98);
+    context.fillText("------------------------------------------------", width / 2, 128);
+    context.font = "bold 14px 'Courier New', monospace";
+    context.fillText(`QTY: ${shots.length} MEMORIES   TOTAL: PRICELESS`, width / 2, 150);
+  } else if (variant === "newspaper") {
+    context.fillStyle = frame.accent;
+    context.font = "bold 12px Arial";
+    context.fillText("EXTRA EDITION  ·  VOL. 2026  ·  PRICE: 1 SMILE", width / 2, 52);
+    context.fillStyle = textColor;
+    context.font = "bold 44px Georgia";
+    context.fillText("The Daily Stars", width / 2, 102);
+    context.strokeStyle = frame.line;
+    context.lineWidth = 1.5;
+    context.beginPath();
+    context.moveTo(46, 118);
+    context.lineTo(width - 46, 118);
+    context.moveTo(46, 124);
+    context.lineTo(width - 46, 124);
+    context.stroke();
+    context.fillStyle = frame.subtext || textColor;
+    context.font = "italic 14px Georgia";
+    context.fillText(`"${frame.tagline}" — Featured in 2026`, width / 2, 148);
+  } else if (variant === "digicam") {
+    context.textAlign = "left";
+    context.fillStyle = "#ff5c72";
+    context.font = "bold 18px 'Courier New', monospace";
+    context.fillText("● REC", 44, 62);
+    context.textAlign = "right";
+    context.fillStyle = frame.accent;
+    context.fillText("[100% BAT]  ISO 400", width - 44, 62);
+    context.textAlign = "center";
+    context.fillStyle = textColor;
+    context.font = "bold 32px 'Courier New', monospace";
+    context.fillText("DIGICAM 2000s", width / 2, 112);
+    context.fillStyle = frame.subtext || frame.accent;
+    context.font = "13px 'Courier New', monospace";
+    context.fillText("FLASH AUTO  ·  STARS PHOTOBOOTH  ·  2026", width / 2, 144);
+  } else if (variant === "wrapped") {
+    context.fillStyle = frame.accent;
+    context.font = "bold 14px Arial";
+    context.fillText("★  YEAR IN REVIEW  ★", width / 2, 54);
+    context.fillStyle = textColor;
+    context.font = "bold 42px Arial";
+    context.fillText("2026 WRAPPED", width / 2, 106);
+    context.fillStyle = frame.line;
+    context.font = "bold 13px Arial";
+    context.fillText("TOP GENRE: BESTIE MOMENTS  ·  100% REAL", width / 2, 140);
+  } else {
+    context.fillStyle = frame.accent;
+    context.font = "26px Georgia";
+    context.fillText(getFrameIcon(frame), width / 2, 57);
+    context.fillStyle = textColor;
+    context.font = variant === "chrome" ? "bold 38px Arial" : "italic 42px Georgia";
+    context.fillText(frame.tagline || `under the ${frame.name.toLowerCase()}`, width / 2, 111);
+    context.fillStyle = frame.subtext || `${frame.accent}cc`;
+    context.font = "12px Arial";
+    context.fillText(`${frame.category.toUpperCase()}  ·  STARS PHOTOBOOTH  ·  2026`, width / 2, 142);
+  }
+  context.restore();
+}
+
+function drawFrameFooter(frame, width, height) {
+  const variant = frame.variant || "default";
+  const textColor = frame.text || "#f4eadb";
+  const subColor = frame.subtext || "#d6cede";
+  context.save();
+  context.textAlign = "center";
+
+  if (variant === "receipt") {
+    drawBarcode(width / 2 - 140, height - 98, 280, 36, textColor);
+    context.fillStyle = subColor;
+    context.font = "12px 'Courier New', monospace";
+    context.fillText("THANK YOU FOR MAKING MEMORIES · 2026", width / 2, height - 38);
+  } else if (variant === "digicam") {
+    context.fillStyle = "#ffcb77";
+    context.font = "bold 20px 'Courier New', monospace";
+    context.fillText("2026 / 12 / 13   00:00:01", width / 2, height - 62);
+    context.fillStyle = subColor;
+    context.font = "12px 'Courier New', monospace";
+    context.fillText("STARS DIGICAM ARCHIVE", width / 2, height - 36);
+  } else {
+    const quote = frame.category === "Christmas"
+      ? "✧  MERRY CHRISTMAS & HAPPY HOLIDAYS  ✧"
+      : frame.category === "End Year"
+        ? "✧  THE END OF A YEAR, THE START OF A STORY  ✧"
+        : variant === "wrapped"
+          ? "✦  YOUR 2026 SOUNDTRACK OF MEMORIES  ✦"
+          : variant === "newspaper"
+            ? "❖  ALL MEMORIES FIT TO PRINT  ❖"
+            : "✧  COLLECT MOMENTS, NOT THINGS  ✧";
+    context.fillStyle = frame.accent;
+    context.font = variant === "wrapped" || variant === "chrome" ? "bold 16px Arial" : "17px Georgia";
+    context.fillText(quote, width / 2, height - 63);
+    context.fillStyle = subColor;
+    context.font = "12px Arial";
+    context.fillText("STARS PHOTOBOOTH  ·  DECEMBER 2026", width / 2, height - 39);
+  }
+  context.restore();
+}
+
+async function renderSinglePortraitPhotocard(frame) {
+  const width = 720;
+  const height = 1040;
+  canvas.width = width;
+  canvas.height = height;
+  drawFrameBackdrop(frame, width, height);
+
+  const grad = context.createLinearGradient(0, 0, width, height);
+  grad.addColorStop(0, "rgba(181, 154, 230, .28)");
+  grad.addColorStop(.5, "rgba(255, 198, 229, .24)");
+  grad.addColorStop(1, "rgba(148, 224, 255, .28)");
+  context.fillStyle = grad;
+  context.fillRect(26, 26, width - 52, height - 52);
+
+  context.textAlign = "center";
+  context.fillStyle = frame.accent;
+  context.font = "bold 13px Arial";
+  context.fillText("◈  COLLECTOR'S EDITION  ·  2026  ◈", width / 2, 68);
+  context.fillStyle = frame.text || frame.accent;
+  context.font = "italic 36px Georgia";
+  context.fillText("Starlight Photocard", width / 2, 114);
+
+  const shot = shots[selectedPhotoIndex] || shots[0];
+  const image = await loadImage(shot.data);
+  const inset = 58;
+  const photoY = 148;
+  const photoW = width - inset * 2;
+  const photoH = 710;
+  context.fillStyle = "#ffffff";
+  context.fillRect(inset - 8, photoY - 8, photoW + 16, photoH + 16);
+  context.save();
+  context.beginPath();
+  context.rect(inset, photoY, photoW, photoH);
+  context.clip();
+  context.filter = filters[chosenFilter].css;
+  drawCoverImage(image, inset, photoY, photoW, photoH, getPhotoAdjustment(shot));
+  context.restore();
+
+  context.strokeStyle = frame.line;
+  context.lineWidth = 2;
+  context.strokeRect(inset - 8, photoY - 8, photoW + 16, photoH + 16);
+
+  drawPhotoStickers(width, height, frame.accent);
+  context.textAlign = "center";
+  context.fillStyle = frame.text || frame.accent;
+  context.font = "italic 22px Georgia";
+  context.fillText("limited edition  ·  01 / 01", width / 2, height - 104);
+  context.strokeStyle = frame.line;
+  context.beginPath();
+  context.moveTo(width / 2 - 120, height - 76);
+  context.lineTo(width / 2 + 120, height - 76);
+  context.stroke();
+  context.fillStyle = frame.subtext || frame.accent;
+  context.font = "12px Arial";
+  context.fillText("STARS PHOTOBOOTH  ·  OFFICIAL MEMORY CARD", width / 2, height - 48);
+  updateStickerMarker();
 }
 
 async function renderPreview() {
@@ -459,88 +870,59 @@ async function renderPreview() {
     context.font = "bold 17px Arial";
     context.fillText("STARS PHOTOBOOTH", width / 2, 73);
     context.restore();
-    drawPhotoStickers([{ x: 0, y: 0, width, height }], frame.accent);
+    drawPhotoStickers(width, height, frame.accent);
+    updateStickerMarker();
     return;
   }
+  if (chosenFrame === "photocard") {
+    await renderSinglePortraitPhotocard(frame);
+    return;
+  }
+
+  const variant = frame.variant || "default";
   const width = 720;
   const slotHeight = 440;
   const headerHeight = 166;
   const footerHeight = 116;
   canvas.width = width;
   canvas.height = headerHeight + shots.length * slotHeight + footerHeight;
-  context.fillStyle = frame.background;
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  const glow = context.createRadialGradient(width / 2, 180, 10, width / 2, 180, 490);
-  glow.addColorStop(0, `${frame.accent}25`);
-  glow.addColorStop(1, `${frame.background}00`);
-  context.fillStyle = glow;
-  context.fillRect(0, 0, width, canvas.height);
-  context.strokeStyle = frame.line;
-  context.globalAlpha = .68;
-  context.lineWidth = 2;
-  context.strokeRect(18, 18, width - 36, canvas.height - 36);
-  context.globalAlpha = 1;
 
-  for (let index = 0; index < 38; index += 1) {
-    const x = (index * 157 + 43) % width;
-    const y = (index * 283 + 51) % canvas.height;
-    context.globalAlpha = .35 + (index % 4) * .12;
-    context.fillStyle = frame.accent;
-    context.beginPath();
-    context.arc(x, y, index % 8 === 0 ? 2 : 1, 0, Math.PI * 2);
-    context.fill();
-  }
-  context.globalAlpha = 1;
-  if (frame.category === "Christmas") {
-    context.save();
-    context.fillStyle = frame.accent;
-    context.globalAlpha = .82;
-    for (let i = 0; i < 28; i += 1) {
-      const x = (i * 97 + 29) % width;
-      const y = (i * 181 + 17) % canvas.height;
-      context.beginPath();
-      context.arc(x, y, i % 3 === 0 ? 3 : 1.5, 0, Math.PI * 2);
-      context.fill();
-    }
-    context.restore();
-  }
-  context.textAlign = "center";
-  context.fillStyle = frame.accent;
-  context.font = "26px Georgia";
-  context.fillText("✦", width / 2, 57);
-  context.fillStyle = "#f4eadb";
-  context.font = "italic 42px Georgia";
-  context.fillText(frame.tagline || `under the ${frame.name.toLowerCase()}`, width / 2, 111);
-  context.fillStyle = `${frame.accent}cc`;
-  context.font = "12px Arial";
-  context.fillText(`${frame.category.toUpperCase()}  ·  STARS PHOTOBOOTH  ·  2026`, width / 2, 142);
+  drawFrameBackdrop(frame, width, canvas.height);
+  drawFrameHeader(frame, width);
 
   const images = await Promise.all(shots.map(shot => loadImage(shot.data)));
-  const photoSlots = [];
+  const inset = variant === "film" ? 48 : 36;
   images.forEach((image, index) => {
-    const inset = 36;
     const y = headerHeight + index * slotHeight;
     const photoWidth = width - inset * 2;
     const photoHeight = slotHeight - 24;
-    photoSlots.push({ x: inset, y, width: photoWidth, height: photoHeight });
-    context.fillStyle = "rgba(255,255,255,.09)";
-    context.fillRect(inset - 5, y - 5, width - (inset * 2) + 10, slotHeight - 14);
+    context.fillStyle = variant === "receipt" || variant === "newspaper" || variant === "matcha"
+      ? "rgba(0,0,0,.08)"
+      : "rgba(255,255,255,.09)";
+    context.fillRect(inset - 5, y - 5, photoWidth + 10, photoHeight + 10);
     context.save();
     context.beginPath();
-    context.rect(inset, y, width - inset * 2, slotHeight - 24);
+    context.rect(inset, y, photoWidth, photoHeight);
     context.clip();
     context.filter = filters[chosenFilter].css;
     drawCoverImage(image, inset, y, photoWidth, photoHeight, getPhotoAdjustment(shots[index]));
     context.restore();
+
+    if (variant === "digicam") {
+      drawCornerBrackets(inset + 12, y + 12, photoWidth - 24, photoHeight - 24, "rgba(134, 247, 214, .85)");
+    } else if (variant === "film") {
+      context.save();
+      context.fillStyle = frame.accent;
+      context.font = "bold 12px 'Courier New', monospace";
+      context.textAlign = "right";
+      context.fillText(`0${index + 1}A  ▶`, width - 54, y + photoHeight + 14);
+      context.restore();
+    }
   });
-  drawPhotoStickers(photoSlots, frame.accent);
-  context.textAlign = "center";
-  context.fillStyle = frame.accent;
-  context.font = "17px Georgia";
-  context.fillText(frame.category === "Christmas" ? "✧  MERRY CHRISTMAS & HAPPY HOLIDAYS  ✧" : frame.category === "End Year" ? "✧  THE END OF A YEAR, THE START OF A STORY  ✧" : "✧  COLLECT MOMENTS, NOT THINGS  ✧", width / 2, canvas.height - 63);
-  context.fillStyle = "#d6cede";
-  context.font = "12px Arial";
-  context.fillText("STARS PHOTOBOOTH  ·  DECEMBER 2026", width / 2, canvas.height - 39);
+
+  drawPhotoStickers(width, canvas.height, frame.accent);
+  drawFrameFooter(frame, width, canvas.height);
+  updateStickerMarker();
 }
 
 async function renderEditor() {
@@ -688,7 +1070,9 @@ function resetToHome() {
   releaseCamera();
   shots = [];
   stickers = [];
-  stickerButtons.forEach(button => button.classList.remove("active"));
+  selectedStickerId = null;
+  draggingStickerId = null;
+  updateStickerButtons();
   discardClip();
   showScreen("home");
 }
@@ -768,10 +1152,49 @@ document.querySelector("#resetPhotoAdjustment").addEventListener("click", () => 
 });
 stickerButtons.forEach(button => button.addEventListener("click", () => {
   const sticker = button.dataset.sticker;
-  stickers = stickers.includes(sticker) ? stickers.filter(item => item !== sticker) : [...stickers, sticker];
-  button.classList.toggle("active", stickers.includes(sticker));
+  const existing = stickers.find(item => item.symbol === sticker);
+  if (existing) {
+    stickers = stickers.filter(item => item !== existing);
+    if (selectedStickerId === existing.id) selectedStickerId = null;
+  } else {
+    const position = getStickerPosition();
+    const added = { id: ++stickerSequence, symbol: sticker, ...position };
+    stickers.push(added);
+    selectedStickerId = added.id;
+  }
+  updateStickerButtons();
   renderPreview();
 }));
+canvas.addEventListener("pointerdown", event => {
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+  const sticker = findStickerAt(getCanvasPoint(event));
+  if (!sticker) return;
+  selectedStickerId = sticker.id;
+  draggingStickerId = sticker.id;
+  canvas.setPointerCapture(event.pointerId);
+  canvas.classList.add("sticker-dragging");
+  updateStickerButtons();
+  event.preventDefault();
+});
+canvas.addEventListener("pointermove", event => {
+  const point = getCanvasPoint(event);
+  if (draggingStickerId !== null) {
+    const sticker = stickers.find(item => item.id === draggingStickerId);
+    if (!sticker) return;
+    moveSticker(sticker, point);
+    schedulePreviewRender();
+    return;
+  }
+  canvas.classList.toggle("sticker-hover", Boolean(findStickerAt(point)));
+});
+function stopStickerDrag(event) {
+  if (draggingStickerId === null) return;
+  draggingStickerId = null;
+  canvas.classList.remove("sticker-dragging");
+  if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+}
+canvas.addEventListener("pointerup", stopStickerDrag);
+canvas.addEventListener("pointercancel", stopStickerDrag);
 document.querySelector("#editorFrames").addEventListener("click", event => {
   if (event.target.closest("[data-frame]")) renderPreview();
 });
@@ -781,3 +1204,5 @@ document.querySelectorAll("[data-go-home]").forEach(button => button.addEventLis
 }));
 
 window.addEventListener("beforeunload", releaseCamera);
+window.addEventListener("resize", updateStickerMarker);
+updateStickerButtons();

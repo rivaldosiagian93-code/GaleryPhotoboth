@@ -25,6 +25,7 @@ class PhotoboothAppTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"StarsPhotobooth", response.data)
         self.assertIn(b'id="frameSearch"', response.data)
+        self.assertIn(b'data-frame-category="Popular 2026"', response.data)
         self.assertIn(b'data-frame-category="Christmas"', response.data)
         self.assertIn(b'id="frameDetailVisual"', response.data)
         self.assertIn(b'id="frameContinueAside"', response.data)
@@ -32,6 +33,8 @@ class PhotoboothAppTests(unittest.TestCase):
         self.assertIn(b'id="photoZoom"', response.data)
         self.assertIn(b'id="photoOffsetX"', response.data)
         self.assertIn('data-sticker="🐰"'.encode("utf-8"), response.data)
+        self.assertIn(b'id="stickerSelectionMarker"', response.data)
+        self.assertIn(b'id="stickerInstructions"', response.data)
 
     def test_christmas_frame_asset_is_available(self):
         response = self.client.get("/assets/frames/merry-christmas-2026.png")

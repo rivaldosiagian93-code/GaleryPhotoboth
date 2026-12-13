@@ -23,6 +23,6 @@ Untuk preview sementara tanpa login gunakan `npx vercel@latest deploy --temporar
 
 - Sesi lima foto bebas atau sesi dengan bingkai dan jumlah slot yang dipandu.
 - Sembilan filter live, cermin, pergantian kamera, timer, dan perekaman klip WebM.
-- 28 bingkai dalam kategori Galaxy, Aesthetic, Friends, Retro, End Year, dan Christmas; termasuk bingkai Merry Christmas 2026 untuk satu foto portrait. Editor mendukung zoom/geser per foto serta stiker lucu; hasilnya dapat diunduh sebagai PNG atau GIF animasi.
+- 28 bingkai dalam kategori Galaxy, Aesthetic, Friends, Retro, End Year, dan Christmas; termasuk bingkai Merry Christmas 2026 untuk satu foto portrait. Editor mendukung zoom/geser per foto serta stiker lucu yang dapat dipindahkan dengan drag; hasilnya dapat diunduh sebagai PNG atau GIF animasi.
 - Hasil foto bisa diunduh gratis atau dibagikan lewat QR. Membuat QR mengunggah foto ke Vercel Blob publik; siapa pun dengan tautannya dapat melihatnya. Buat Blob store publik dan hubungkan ke proyek Vercel untuk mengaktifkan fitur tersebut.
 - Foto dan klip tetap di browser kecuali pengguna memilih membuat GIF atau QR. GIF diproses aplikasi; QR menyimpan hasil foto di Vercel Blob dan tidak mengenakan biaya kepada pengunjung untuk mengunduh.

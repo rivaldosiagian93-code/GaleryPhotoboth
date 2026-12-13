@@ -279,3 +279,38 @@ body::before{content:"";position:fixed;z-index:-2;inset:-20%;pointer-events:none
 .photo-strip-item.active{border-color:var(--gold);box-shadow:0 0 0 1px rgba(239,207,151,.25)}
 .photo-strip-item img{display:block}
 @media(max-width:650px){.photo-strip{max-width:65vw}.photo-strip-item img{width:44px;height:44px}.adjustment-control{margin:10px 0}}
+.sticker-instructions{margin:10px 0 0;color:#a49eb8;font-size:9px;line-height:1.6}
+.sticker-list button[aria-pressed="true"]{border-color:var(--gold);background:rgba(226,199,151,.15);box-shadow:0 0 0 1px rgba(239,207,151,.18)}
+#resultCanvas{touch-action:none;cursor:default}
+#resultCanvas.sticker-hover{cursor:grab}
+#resultCanvas.sticker-dragging{cursor:grabbing}
+.sticker-selection-marker{position:absolute;z-index:2;width:48px;height:48px;border:1px dashed rgba(255,255,255,.92);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(8,9,23,.5),0 0 16px rgba(226,207,255,.7)}
+
+/* Popular 2026 frame preview variants */
+.frame-detail-visual[data-variant="receipt"],
+.frame-detail-visual[data-variant="newspaper"],
+.frame-detail-visual[data-variant="matcha"],
+.frame-detail-visual[data-variant="photocard"]{box-shadow:inset 0 0 0 5px rgba(0,0,0,.05)}
+.frame-detail-visual[data-variant="receipt"] .frame-detail-brand,
+.frame-detail-visual[data-variant="receipt"] .frame-detail-tagline,
+.frame-detail-visual[data-variant="newspaper"] .frame-detail-brand,
+.frame-detail-visual[data-variant="newspaper"] .frame-detail-tagline,
+.frame-detail-visual[data-variant="matcha"] .frame-detail-brand,
+.frame-detail-visual[data-variant="matcha"] .frame-detail-tagline,
+.frame-detail-visual[data-variant="photocard"] .frame-detail-brand,
+.frame-detail-visual[data-variant="photocard"] .frame-detail-tagline{color:var(--frame-text,var(--frame-accent));text-shadow:none}
+.frame-preview[data-variant="receipt"]::before,
+.frame-detail-visual[data-variant="receipt"]::before{border-style:dashed}
+.frame-preview[data-variant="receipt"] b,
+.frame-preview[data-variant="digicam"] b{font-family:"Courier New",monospace;letter-spacing:-.02em}
+.frame-preview[data-variant="aura"],
+.frame-detail-visual[data-variant="aura"]{background:radial-gradient(circle at 25% 25%,rgba(255,134,182,.5),transparent 52%),radial-gradient(circle at 80% 60%,rgba(143,128,255,.45),transparent 55%),radial-gradient(circle at 35% 85%,rgba(255,200,145,.38),transparent 52%),#1c142e !important}
+.frame-preview[data-variant="chrome"],
+.frame-detail-visual[data-variant="chrome"]{background:linear-gradient(135deg,#252c3f,#141824 48%,#2b364d) !important}
+.frame-preview[data-variant="film"],
+.frame-detail-visual[data-variant="film"]{border-left:4px dotted #eae2d3;border-right:4px dotted #eae2d3}
+.frame-preview[data-variant="wrapped"],
+.frame-detail-visual[data-variant="wrapped"]{background:linear-gradient(155deg,rgba(255,126,182,.35),transparent 34%),linear-gradient(335deg,rgba(201,255,118,.28),transparent 36%),#14163a !important}
+.frame-preview[data-variant="photocard"],
+.frame-detail-visual[data-variant="photocard"]{background:linear-gradient(135deg,rgba(216,193,255,.55),rgba(255,217,238,.45) 52%,rgba(195,240,255,.55)),#f2ebfb !important}
+.frame-choice:has([data-variant]:not([data-variant="default"])) > small{color:#c9b9ff}
