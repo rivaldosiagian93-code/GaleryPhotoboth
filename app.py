@@ -18,6 +18,7 @@ PUBLIC_DIR = Path(__file__).resolve().parent / "public"
 PUBLIC_ASSET_DIR = PUBLIC_DIR / "assets"
 
 DATA_URL_PATTERN = re.compile(r"^data:image/(jpeg|png|webp);base64,")
+DEFAULT_DRIVE_FOLDER_ID = "11cwOqqW2KtXm8f0BVlp9sq60sSJYHEfZ"
 
 
 @app.get("/")
@@ -28,6 +29,31 @@ def home():
 @app.get("/assets/<path:filename>")
 def assets(filename):
     return send_from_directory(PUBLIC_ASSET_DIR, filename)
+
+
+@app.get("/api/config")
+def public_config():
+    return jsonify(
+        google_drive_client_id=os.environ.get("GOOGLE_DRIVE_CLIENT_ID", "").strip(),
+        google_drive_folder_id=os.environ.get("GOOGLE_DRIVE_FOLDER_ID", DEFAULT_DRIVE_FOLDER_ID).strip(),
+    )
+
+
+@app.post("/api/drive-qr")
+def create_drive_qr():
+    folder_id = os.environ.get("GOOGLE_DRIVE_FOLDER_ID", DEFAULT_DRIVE_FOLDER_ID).strip()
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", folder_id):
+        return jsonify(error="ID folder Google Drive belum valid."), 503
+
+    folder_url = f"https://drive.google.com/drive/folders/{folder_id}?usp=drive_link"
+    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=8, border=4)
+    qr.add_data(folder_url)
+    qr.make(fit=True)
+    qr_image = qr.make_image(fill_color="#111126", back_color="#ffffff")
+    qr_output = io.BytesIO()
+    qr_image.save(qr_output, format="PNG")
+    qr_data = base64.b64encode(qr_output.getvalue()).decode("ascii")
+    return jsonify(folder_url=folder_url, qr_data_url=f"data:image/png;base64,{qr_data}")
 
 
 @app.post("/api/gif")

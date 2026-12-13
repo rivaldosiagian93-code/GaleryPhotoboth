@@ -30,10 +30,10 @@
         <p class="hero-intro">Masuk ke galaksi kecilmu. Abadikan tawa, persahabatan, dan cerita akhir tahun dalam frame yang bisa kamu pilih sesukamu.</p>
         <div class="feature-list" aria-label="Fitur photobooth">
           <span><i>✧</i> Foto</span><span><i>✧</i> Bingkai</span><span><i>✧</i> Filter</span>
-          <span><i>✧</i> Stiker</span><span><i>✧</i> GIF & video</span><span><i>✧</i> Unduh</span>
+          <span><i>✧</i> Stiker</span><span><i>✧</i> GIF & video</span><span><i>✧</i> QR Drive</span>
         </div>
         <button class="button button-primary" id="startButton">MULAI SESI <span aria-hidden="true">↗</span></button>
-        <p class="privacy-note"><span aria-hidden="true">✧</span> Foto tetap di perangkatmu. Tidak perlu akun.</p>
+        <p class="privacy-note"><span aria-hidden="true">✧</span> Foto tetap di perangkatmu; login Google hanya saat unggah ke Drive.</p>
       </div>
 
       <div class="hero-art" aria-label="Pratinjau photobooth bertema galaksi">
@@ -69,14 +69,14 @@
         </button>
       </div>
       <button class="text-button" data-go-home>← Kembali ke beranda</button>
-      <p class="center-note">✧ &nbsp;Tanpa akun. Foto tetap di perangkatmu.</p>
+      <p class="center-note">✧ &nbsp;Foto/edit tanpa akun; Google diperlukan hanya untuk unggah ke Drive.</p>
     </section>
 
     <section class="screen flow-screen frame-screen hidden" id="frameScreen">
       <div class="frame-topbar">
         <button class="text-button" id="backToChoices">← Kembali</button>
         <div class="frame-page-title">
-          <p class="eyebrow"><span class="eyebrow-line"></span> 38 DESAIN · 7 KATEGORI</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> 46 DESAIN · 8 KATEGORI</p>
           <h1>Pilih <em>bingkaimu.</em></h1>
         </div>
         <button class="button button-primary" id="frameContinue">KE KAMERA <span>↗</span></button>
@@ -89,6 +89,7 @@
           <div class="frame-categories" aria-label="Filter kategori frame">
             <button type="button" class="active" data-frame-category="All" aria-pressed="true">Semua</button>
             <button type="button" data-frame-category="Popular 2026" aria-pressed="false">Popular 2026</button>
+            <button type="button" data-frame-category="Dari ZIP" aria-pressed="false">Dari ZIP</button>
             <button type="button" data-frame-category="Galaxy" aria-pressed="false">Galaxy</button>
             <button type="button" data-frame-category="Aesthetic" aria-pressed="false">Aesthetic</button>
             <button type="button" data-frame-category="Friends" aria-pressed="false">Friends</button>
@@ -96,7 +97,7 @@
             <button type="button" data-frame-category="End Year" aria-pressed="false">End Year</button>
             <button type="button" data-frame-category="Christmas" aria-pressed="false">Christmas</button>
           </div>
-          <p class="frame-count">PILIH DARI 38 DESAIN FRAME · TERMASUK 10 FRAME POPULAR 2026 & PORTRAIT</p>
+          <p class="frame-count">PILIH DARI 46 DESAIN FRAME · 8 DESAIN BARU DARI ZIP ANDA</p>
           <div class="frame-picker" aria-live="polite"></div>
           <p class="frame-empty hidden">Frame tidak ditemukan. Coba kata kunci atau kategori lain.</p>
         </div>
@@ -169,18 +170,18 @@
           <section class="edit-group"><h2>01 <span>PILIH FRAME</span></h2><div class="editor-frames" id="editorFrames"></div></section>
           <section class="edit-group photo-adjust-group">
             <h2>02 <span>SESUAIKAN FOTO</span></h2>
-            <p class="adjustment-hint" id="selectedPhotoLabel">Pilih foto dari strip di bawah.</p>
-            <label class="adjustment-control"><span>Zoom <output id="photoZoomValue">100%</output></span><input id="photoZoom" type="range" min="1" max="2.5" step="0.05" value="1"></label>
+            <p class="adjustment-hint" id="selectedPhotoLabel">Pilih foto dari strip di bawah, lalu seret langsung pada pratinjau.</p>
+            <label class="adjustment-control"><span>Zoom <output id="photoZoomValue">100%</output></span><input id="photoZoom" type="range" min="1" max="4" step="0.05" value="1"></label>
             <label class="adjustment-control"><span>Geser horizontal <output id="photoOffsetXValue">0%</output></span><input id="photoOffsetX" type="range" min="-100" max="100" step="1" value="0"></label>
             <label class="adjustment-control"><span>Geser vertikal <output id="photoOffsetYValue">0%</output></span><input id="photoOffsetY" type="range" min="-100" max="100" step="1" value="0"></label>
             <button class="tool-button reset-adjustment" id="resetPhotoAdjustment" type="button">Atur ulang foto ini</button>
           </section>
           <section class="edit-group"><h2>03 <span>FILTER FOTO</span></h2><div class="editor-filters" id="editorFilters"></div></section>
           <section class="edit-group"><h2>04 <span>STIKER LUCU</span></h2><div class="sticker-list" id="stickerList">
-            <button data-sticker="💖" aria-label="Tambahkan stiker hati pink">💖</button><button data-sticker="🌸" aria-label="Tambahkan stiker bunga">🌸</button><button data-sticker="🐰" aria-label="Tambahkan stiker kelinci">🐰</button><button data-sticker="🧸" aria-label="Tambahkan stiker boneka beruang">🧸</button><button data-sticker="🌈" aria-label="Tambahkan stiker pelangi">🌈</button><button data-sticker="🍓" aria-label="Tambahkan stiker stroberi">🍓</button><button data-sticker="🐱" aria-label="Tambahkan stiker kucing">🐱</button><button data-sticker="🦋" aria-label="Tambahkan stiker kupu-kupu">🦋</button><button data-sticker="🎀" aria-label="Tambahkan stiker pita">🎀</button><button data-sticker="✨" aria-label="Tambahkan stiker kilau">✨</button><button data-sticker="❄" aria-label="Tambahkan stiker salju">❄</button><button data-sticker="🎄" aria-label="Tambahkan stiker pohon Natal">🎄</button>
+            <button data-sticker="💖" aria-label="Tambahkan stiker hati pink">💖</button><button data-sticker="🌸" aria-label="Tambahkan stiker bunga">🌸</button><button data-sticker="🐰" aria-label="Tambahkan stiker kelinci">🐰</button><button data-sticker="🧸" aria-label="Tambahkan stiker boneka beruang">🧸</button><button data-sticker="🌈" aria-label="Tambahkan stiker pelangi">🌈</button><button data-sticker="🍓" aria-label="Tambahkan stiker stroberi">🍓</button><button data-sticker="🐱" aria-label="Tambahkan stiker kucing">🐱</button><button data-sticker="🦋" aria-label="Tambahkan stiker kupu-kupu">🦋</button><button data-sticker="🎀" aria-label="Tambahkan stiker pita">🎀</button><button data-sticker="✨" aria-label="Tambahkan stiker kilau">✨</button><button data-sticker="❄" aria-label="Tambahkan stiker salju">❄</button><button data-sticker="🎄" aria-label="Tambahkan stiker pohon Natal">🎄</button><button data-sticker="🐻" aria-label="Tambahkan stiker beruang">🐻</button><button data-sticker="🐼" aria-label="Tambahkan stiker panda">🐼</button><button data-sticker="🐸" aria-label="Tambahkan stiker katak">🐸</button><button data-sticker="🐣" aria-label="Tambahkan stiker anak ayam">🐣</button><button data-sticker="🐶" aria-label="Tambahkan stiker anjing">🐶</button><button data-sticker="🦊" aria-label="Tambahkan stiker rubah">🦊</button><button data-sticker="🐹" aria-label="Tambahkan stiker hamster">🐹</button><button data-sticker="🐧" aria-label="Tambahkan stiker penguin">🐧</button><button data-sticker="🍒" aria-label="Tambahkan stiker ceri">🍒</button><button data-sticker="🍰" aria-label="Tambahkan stiker kue">🍰</button><button data-sticker="🧋" aria-label="Tambahkan stiker minuman boba">🧋</button><button data-sticker="🍩" aria-label="Tambahkan stiker donat">🍩</button><button data-sticker="🌷" aria-label="Tambahkan stiker tulip">🌷</button><button data-sticker="🍀" aria-label="Tambahkan stiker semanggi">🍀</button><button data-sticker="⭐" aria-label="Tambahkan stiker bintang">⭐</button><button data-sticker="🌙" aria-label="Tambahkan stiker bulan">🌙</button><button data-sticker="☁️" aria-label="Tambahkan stiker awan">☁️</button><button data-sticker="🎈" aria-label="Tambahkan stiker balon">🎈</button><button data-sticker="💌" aria-label="Tambahkan stiker surat cinta">💌</button><button data-sticker="💞" aria-label="Tambahkan stiker hati berputar">💞</button>
           </div><p class="sticker-instructions" id="stickerInstructions" aria-live="polite">Klik stiker di pratinjau lalu seret untuk mengatur posisinya.</p></section>
-          <div class="download-actions"><button class="button button-primary" id="downloadButton">UNDUH FOTO <span>↓</span></button><button class="button button-secondary" id="gifButton">BUAT GIF <span>✦</span></button><button class="button button-secondary" id="downloadClipButton" disabled>UNDUH KLIP <span>↓</span></button><button class="button button-secondary" id="shareButton">BUAT QR GRATIS <span>▦</span></button></div>
-          <p class="editor-privacy">✧ &nbsp;Unduh gratis tanpa pembayaran. Foto baru diunggah ke Vercel Blob jika kamu memilih membuat QR; siapa pun yang memegang QR dapat melihatnya.</p>
+          <div class="download-actions"><button class="button button-primary" id="downloadButton">UNDUH FOTO <span>↓</span></button><button class="button button-secondary" id="gifButton">BUAT GIF <span>✦</span></button><button class="button button-secondary" id="downloadClipButton" disabled>UNDUH KLIP <span>↓</span></button><button class="button button-secondary" id="shareButton">UPLOAD KE DRIVE + QR <span>▦</span></button></div>
+          <p class="editor-privacy">✧ &nbsp;Saat QR dipilih, semua foto dan hasil frame diunggah ke folder Google Drive. Login dan izin Drive diperlukan.</p>
           <p class="camera-error hidden" id="gifError" role="alert"></p>
           <p class="camera-error hidden" id="shareError" role="alert"></p>
         </div>
@@ -191,11 +192,11 @@
   <dialog class="share-dialog" id="shareDialog" aria-labelledby="shareTitle">
     <button class="share-close" id="closeShareDialog" aria-label="Tutup kode QR">×</button>
     <p class="eyebrow"><span class="eyebrow-line"></span> READY TO SHARE</p>
-    <h2 id="shareTitle">Scan untuk ambil fotomu.</h2>
-    <p class="share-description">Pindai QR dengan ponsel untuk membuka dan mengunduh foto. Gratis, tanpa pembayaran.</p>
+    <h2 id="shareTitle">Foto tersimpan di Drive.</h2>
+    <p class="share-description">Pindai QR untuk membuka folder Google Drive berisi semua foto sesi ini.</p>
     <img id="shareQr" alt="Kode QR untuk membuka hasil foto">
-    <a id="shareLink" class="button button-primary" target="_blank" rel="noopener noreferrer">BUKA FOTO <span>↗</span></a>
-    <p class="share-privacy">Foto disimpan di penyimpanan publik Vercel Blob. Bagikan QR hanya kepada orang yang boleh melihat foto ini.</p>
+    <a id="shareLink" class="button button-primary" target="_blank" rel="noopener noreferrer">BUKA FOLDER DRIVE <span>↗</span></a>
+    <p class="share-privacy">Akses folder mengikuti pengaturan berbagi Google Drive Anda. Bagikan QR hanya kepada orang yang diizinkan.</p>
   </dialog>
   <footer class="site-footer"><span>✦ &nbsp;STARS PHOTOBOOTH</span><span>END OF YEAR, IN ANOTHER UNIVERSE.</span><span>MADE OF LITTLE MOMENTS</span></footer>
   <script src="/assets/app.js" defer></script>

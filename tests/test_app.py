@@ -42,6 +42,39 @@ class PhotoboothAppTests(unittest.TestCase):
         self.assertEqual(response.mimetype, "image/png")
         response.close()
 
+    def test_public_config_exposes_drive_settings(self):
+        with patch.dict(
+            os.environ,
+            {
+                "GOOGLE_DRIVE_CLIENT_ID": "photobooth-client.apps.googleusercontent.com",
+                "GOOGLE_DRIVE_FOLDER_ID": "drive-folder-id",
+            },
+        ):
+            response = self.client.get("/api/config")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.get_json(),
+            {
+                "google_drive_client_id": "photobooth-client.apps.googleusercontent.com",
+                "google_drive_folder_id": "drive-folder-id",
+            },
+        )
+
+    def test_drive_qr_points_to_configured_folder(self):
+        with patch.dict(os.environ, {"GOOGLE_DRIVE_FOLDER_ID": "drive-folder-id"}):
+            response = self.client.post("/api/drive-qr", json={})
+
+        self.assertEqual(response.status_code, 200)
+        result = response.get_json()
+        self.assertEqual(
+            result["folder_url"],
+            "https://drive.google.com/drive/folders/drive-folder-id?usp=drive_link",
+        )
+        qr_bytes = base64.b64decode(result["qr_data_url"].split(",", 1)[1])
+        with Image.open(io.BytesIO(qr_bytes)) as qr_image:
+            self.assertEqual(qr_image.format, "PNG")
+
     def test_gif_endpoint_creates_animation_from_two_photos(self):
         response = self.client.post(
             "/api/gif",

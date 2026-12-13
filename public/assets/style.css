@@ -142,7 +142,7 @@ h1 em { color: var(--lavender); font-weight: 500; }
 .editor-frame {height:47px;border:1px solid var(--line);font-size:8px;background:#28213a;color:#eee}.editor-frame[data-frame="aurora"]{background:#1b3c43}.editor-frame[data-frame="nebula"]{background:#422c4d}.editor-frame[data-frame="moonlight"]{background:#202a47}.editor-frame.active{border-color:var(--gold)}
 .editor-filters {display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .editor-filter {padding:7px 4px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:#bbb8cb;font-size:8px}
-.sticker-list {display:flex;gap:8px}.sticker-list button{min-width:36px;height:35px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:#e5d6b7;font-size:16px}.sticker-list button.active{border-color:var(--gold);background:rgba(226,199,151,.12)}
+.sticker-list {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;max-height:155px;overflow:auto;padding-right:3px}.sticker-list button{min-width:0;height:35px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:#e5d6b7;font-size:16px}.sticker-list button.active{border-color:var(--gold);background:rgba(226,199,151,.12)}
 .download-actions {display:grid;grid-template-columns:1fr 1fr;gap:8px}.download-actions .button{padding:0 12px;gap:10px;font-size:8px}.download-actions .button:first-child{grid-column:span 2}.download-actions .button:disabled{opacity:.42;cursor:not-allowed;transform:none}
 .editor-privacy {margin:13px 0 0;color:#85839a;font-size:9px;line-height:1.7}
 .share-dialog {width:min(420px,calc(100vw - 32px));padding:30px;border:1px solid rgba(205,198,255,.25);background:#121329;color:var(--cream);text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.6)}
@@ -179,6 +179,7 @@ body::before{content:"";position:fixed;z-index:-2;inset:-20%;pointer-events:none
 .frame-picker{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
 .frame-choice{min-width:0}
 .frame-preview{position:relative;overflow:hidden;min-height:210px;box-shadow:inset 0 0 0 6px rgba(0,0,0,.14),0 10px 30px rgba(0,0,0,.15)}
+.frame-preview>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .frame-preview::before{content:"";position:absolute;inset:8px;border:1px solid currentColor;opacity:.35;pointer-events:none}
 .frame-preview i,.frame-preview b,.frame-preview small{position:relative;z-index:1}
 .frame-preview b{max-width:130px;font-size:clamp(15px,1.5vw,21px);text-transform:capitalize}
@@ -238,6 +239,7 @@ body::before{content:"";position:fixed;z-index:-2;inset:-20%;pointer-events:none
 .frame-detail-slots{position:relative;z-index:1;display:flex;flex:1;flex-direction:column;gap:6px;min-height:0}
 .frame-detail-slots span{display:grid;flex:1;place-items:center;min-height:27px;border:1px dashed color-mix(in srgb,var(--frame-accent) 68%,transparent);background:rgba(4,8,18,.2);color:var(--frame-accent);font:500 14px var(--serif)}
 .frame-detail-visual img{position:absolute;z-index:2;inset:0;width:100%;height:100%;object-fit:fill}
+.frame-detail-visual img.frame-detail-asset{object-fit:contain}
 .frame-detail-visual.single-photo .frame-detail-slots{justify-content:center}
 .frame-detail-visual.single-photo .frame-detail-slots span{flex:0 1 62%;min-height:120px}
 .frame-detail-copy{padding:0 2px}
@@ -284,6 +286,8 @@ body::before{content:"";position:fixed;z-index:-2;inset:-20%;pointer-events:none
 #resultCanvas{touch-action:none;cursor:default}
 #resultCanvas.sticker-hover{cursor:grab}
 #resultCanvas.sticker-dragging{cursor:grabbing}
+#resultCanvas.photo-hover{cursor:grab}
+#resultCanvas.photo-dragging{cursor:grabbing}
 .sticker-selection-marker{position:absolute;z-index:2;width:48px;height:48px;border:1px dashed rgba(255,255,255,.92);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(8,9,23,.5),0 0 16px rgba(226,207,255,.7)}
 
 /* Popular 2026 frame preview variants */

@@ -17,6 +17,14 @@ const frameInfo = {
   wrapped26: { name: "2026 Wrapped", slots: 5, background: "#14163a", accent: "#c9ff76", line: "#ff7eb6", text: "#ffffff", subtext: "#c9d4ff", category: "Popular 2026", tagline: "top memories", variant: "wrapped", icon: "✦" },
   digicam: { name: "2000s Digicam", slots: 4, background: "#191d23", accent: "#86f7d6", line: "#6a768a", text: "#eef6f4", subtext: "#9cd6c5", category: "Popular 2026", tagline: "2026.12.13 rec", variant: "digicam", icon: "◉" },
   photocard: { name: "Idol Photocard", slots: 1, background: "#f2ebfb", accent: "#563b87", line: "#b59ae6", text: "#2b1d45", subtext: "#6c5694", category: "Popular 2026", tagline: "limited edition", variant: "photocard", icon: "◈" },
+  instaxFriends: { name: "Instax Friends", slots: 3, background: "#fffaf5", accent: "#8d2537", line: "#8d2537", category: "Dari ZIP", tagline: "little things are coming", asset: "/assets/frames/imported/92746073573929107.jpeg", regions: [{ x: .318, y: .255, width: .395, height: .19 }, { x: .318, y: .45, width: .395, height: .19 }, { x: .318, y: .642, width: .395, height: .18 }] },
+  loveStory: { name: "Story of Love", slots: 3, background: "#260d13", accent: "#f1d7cb", line: "#842334", category: "Dari ZIP", tagline: "favorite person", asset: "/assets/frames/imported/1125899975627951977.jpeg", regions: [{ x: .315, y: .078, width: .37, height: .225 }, { x: .315, y: .33, width: .37, height: .23 }, { x: .315, y: .58, width: .37, height: .215 }] },
+  blueMemory: { name: "Blue Memory", slots: 3, background: "#dce9f5", accent: "#172d70", line: "#5c80dc", category: "Dari ZIP", tagline: "a little memory book", asset: "/assets/frames/imported/895583075909593055.jpeg", regions: [{ x: .285, y: .08, width: .43, height: .18 }, { x: .285, y: .275, width: .43, height: .39 }, { x: .285, y: .675, width: .43, height: .18 }] },
+  denimStars: { name: "Denim Stars", slots: 3, background: "#172744", accent: "#fffaf2", line: "#d2dce9", category: "Dari ZIP", tagline: "everyone is a star", asset: "/assets/frames/imported/strip-de-fotos-5sos-eas-tour.jpeg", regions: [{ x: .32, y: .125, width: .36, height: .22 }, { x: .32, y: .345, width: .36, height: .22 }, { x: .32, y: .565, width: .36, height: .22 }] },
+  pinkScrapbook: { name: "Pink Scrapbook", slots: 3, background: "#ffd1e1", accent: "#a62670", line: "#df75ac", category: "Dari ZIP", tagline: "love you in every universe", asset: "/assets/frames/imported/photobooth-design.jpeg", regions: [{ x: .285, y: .15, width: .42, height: .15 }, { x: .285, y: .36, width: .42, height: .15 }, { x: .285, y: .575, width: .42, height: .15 }] },
+  BloomingPolaroid: { name: "Blooming Polaroid", slots: 1, background: "#f9e9e9", accent: "#b75e78", line: "#e5bfcc", category: "Dari ZIP", tagline: "collect beautiful moments", asset: "/assets/frames/imported/1109996639449832989.jpeg", regions: [{ x: .25, y: .205, width: .55, height: .43 }] },
+  GinghamCuties: { name: "Gingham Cuties", slots: 3, background: "#fff8fb", accent: "#d765a3", line: "#d9adc7", category: "Dari ZIP", tagline: "sweet little memories", asset: "/assets/frames/imported/690598924151337115.jpeg", regions: [{ x: .32, y: .055, width: .37, height: .22 }, { x: .32, y: .355, width: .37, height: .22 }, { x: .32, y: .655, width: .37, height: .22 }] },
+  RetroMemory: { name: "Retro Memory", slots: 1, background: "#171717", accent: "#ffa927", line: "#ffa927", category: "Dari ZIP", tagline: "memory 2026", asset: "/assets/frames/imported/black-and-yellow-retro-photo-booths-instagram-post-1.png", regions: [{ x: .19, y: .225, width: .62, height: .55 }] },
   stardust: { name: "Stardust", slots: 3, background: "#201d36", accent: "#efcf97", line: "#d9c28f", category: "Galaxy", tagline: "your moment" },
   aurora: { name: "Aurora", slots: 4, background: "#132e37", accent: "#b7d7ca", line: "#98c8bd", category: "Galaxy", tagline: "under the same sky" },
   nebula: { name: "Nebula", slots: 5, background: "#291d38", accent: "#e5c0ef", line: "#c496d2", category: "Galaxy", tagline: "made of starlight" },
@@ -81,9 +89,33 @@ let shots = [];
 let stickers = [];
 let selectedStickerId = null;
 let draggingStickerId = null;
+let draggingPhotoIndex = null;
+let lastPhotoPointerPoint = null;
 let stickerSequence = 0;
 let previewRenderScheduled = false;
 let captureBusy = false;
+let googleIdentityReady = false;
+
+const driveSetupPromise = fetch("/api/config")
+  .then(response => {
+    if (!response.ok) throw new Error("Konfigurasi Google Drive tidak dapat dibaca.");
+    return response.json();
+  })
+  .then(config => {
+    if (!config.google_drive_client_id) return config;
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://accounts.google.com/gsi/client";
+      script.async = true;
+      script.onload = () => {
+        googleIdentityReady = Boolean(window.google?.accounts?.oauth2);
+        resolve(config);
+      };
+      script.onerror = () => reject(new Error("Layanan login Google tidak dapat dimuat."));
+      document.head.append(script);
+    });
+  })
+  .catch(error => ({ setupError: error.message }));
 
 function showScreen(name) {
   Object.entries(screens).forEach(([key, screen]) => screen.classList.toggle("hidden", key !== name));
@@ -214,7 +246,13 @@ function renderFrameChoices(container, selected, compact = false) {
       sample.style.setProperty("--frame-line", frame.line);
       sample.style.background = `radial-gradient(ellipse at 50% 35%, ${frame.accent}3a, transparent 56%), ${frame.background}`;
       sample.style.color = frame.text || frame.accent;
-      if (key === "christmas") {
+      if (frame.asset) {
+        sample.style.background = frame.background;
+        const image = document.createElement("img");
+        image.src = frame.asset;
+        image.alt = "";
+        sample.append(image);
+      } else if (key === "christmas") {
         sample.classList.add("frame-christmas");
         sample.innerHTML = `<img src="/assets/frames/merry-christmas-2026.png" alt="Frame Merry Christmas 2026"><span class="frame-christmas-label">MERRY CHRISTMAS<br><b>2026</b></span>`;
       } else {
@@ -252,6 +290,13 @@ function renderFrameDetails(key) {
   preview.style.setProperty("--frame-line", frame.line);
   preview.style.setProperty("--frame-text", frame.text || frame.accent);
   preview.classList.toggle("single-photo", frame.slots === 1);
+  if (frame.asset) {
+    const image = document.createElement("img");
+    image.className = "frame-detail-asset";
+    image.src = frame.asset;
+    image.alt = "";
+    preview.append(image);
+  }
 
   const brand = document.createElement("span");
   brand.className = "frame-detail-brand";
@@ -327,6 +372,8 @@ function makeCapture() {
   shots.push({
     data: captureCanvas.toDataURL("image/jpeg", .9),
     filter: chosenFilter,
+    imageWidth: captureCanvas.width,
+    imageHeight: captureCanvas.height,
     adjustment: { zoom: 1, offsetX: 0, offsetY: 0 }
   });
   updateShotList();
@@ -418,6 +465,66 @@ function drawCoverImage(image, x, y, width, height, adjustment) {
   );
 }
 
+function getPhotoRegion(frame, index) {
+  if (frame.asset) {
+    if (frame.slots === 1 && index !== selectedPhotoIndex) return null;
+    const region = frame.regions[frame.slots === 1 ? 0 : index];
+    if (!region) return null;
+    return {
+      x: region.x * canvas.width,
+      y: region.y * canvas.height,
+      width: region.width * canvas.width,
+      height: region.height * canvas.height
+    };
+  }
+  if (chosenFrame === "christmas") return { x: 0, y: 0, width: canvas.width, height: canvas.height };
+  if (chosenFrame === "photocard") return { x: 58, y: 148, width: 604, height: 710 };
+  const inset = (frame.variant || "default") === "film" ? 48 : 36;
+  return {
+    x: inset,
+    y: 166 + index * 440,
+    width: canvas.width - inset * 2,
+    height: 416
+  };
+}
+
+function findPhotoAt(point) {
+  if (chosenFrame === "christmas" || chosenFrame === "photocard") {
+    const region = getPhotoRegion(frameInfo[chosenFrame], selectedPhotoIndex);
+    if (
+      point.x >= region.x && point.x <= region.x + region.width &&
+      point.y >= region.y && point.y <= region.y + region.height
+    ) return selectedPhotoIndex;
+    return null;
+  }
+  const frame = frameInfo[chosenFrame];
+  for (let index = shots.length - 1; index >= 0; index -= 1) {
+    const region = getPhotoRegion(frame, index);
+    if (!region) continue;
+    if (
+      point.x >= region.x && point.x <= region.x + region.width &&
+      point.y >= region.y && point.y <= region.y + region.height
+    ) return index;
+  }
+  return null;
+}
+
+function moveSelectedPhoto(point) {
+  if (draggingPhotoIndex === null || !lastPhotoPointerPoint) return;
+  const shot = shots[draggingPhotoIndex];
+  if (!shot) return;
+  const region = getPhotoRegion(frameInfo[chosenFrame], draggingPhotoIndex);
+  const adjustment = getPhotoAdjustment(shot);
+  const scale = Math.max(region.width / shot.imageWidth, region.height / shot.imageHeight) * adjustment.zoom;
+  const overflowX = Math.max(0, shot.imageWidth * scale - region.width) / 2;
+  const overflowY = Math.max(0, shot.imageHeight * scale - region.height) / 2;
+  if (overflowX) adjustment.offsetX = Math.round(Math.max(-100, Math.min(100, adjustment.offsetX + (point.x - lastPhotoPointerPoint.x) / overflowX * 100)));
+  if (overflowY) adjustment.offsetY = Math.round(Math.max(-100, Math.min(100, adjustment.offsetY + (point.y - lastPhotoPointerPoint.y) / overflowY * 100)));
+  lastPhotoPointerPoint = point;
+  updatePhotoAdjustmentControls();
+  schedulePreviewRender();
+}
+
 function drawPhotoStickers(width, height, accent) {
   stickers.forEach(sticker => {
     context.save();
@@ -434,6 +541,11 @@ function drawPhotoStickers(width, height, accent) {
 
 function getStickerPosition() {
   if (chosenFrame === "christmas" || chosenFrame === "photocard") return { x: .5, y: .5 };
+  const frame = frameInfo[chosenFrame];
+  if (frame.asset) {
+    const region = frame.regions[frame.slots === 1 ? 0 : selectedPhotoIndex];
+    if (region) return { x: region.x + region.width / 2, y: region.y + region.height / 2 };
+  }
   const slotTop = 166 + selectedPhotoIndex * 440;
   return {
     x: .5,
@@ -506,7 +618,7 @@ function updatePhotoAdjustmentControls() {
   const shot = shots[selectedPhotoIndex];
   if (!shot) return;
   const adjustment = getPhotoAdjustment(shot);
-  document.querySelector("#selectedPhotoLabel").textContent = `Foto ${selectedPhotoIndex + 1} dari ${shots.length} dipilih`;
+  document.querySelector("#selectedPhotoLabel").textContent = `Foto ${selectedPhotoIndex + 1} dari ${shots.length} dipilih · seret foto atau gunakan slider`;
   document.querySelector("#photoZoom").value = String(adjustment.zoom);
   document.querySelector("#photoOffsetX").value = String(adjustment.offsetX);
   document.querySelector("#photoOffsetY").value = String(adjustment.offsetY);
@@ -846,6 +958,43 @@ async function renderSinglePortraitPhotocard(frame) {
 async function renderPreview() {
   if (!shots.length) return;
   const frame = frameInfo[chosenFrame];
+  if (frame.asset) {
+    const overlay = await loadImage(frame.asset);
+    const width = 720;
+    const height = Math.round(width * overlay.naturalHeight / overlay.naturalWidth);
+    canvas.width = width;
+    canvas.height = height;
+    const placements = frame.regions.map((region, index) => {
+      const shotIndex = frame.slots === 1 ? selectedPhotoIndex : index;
+      return shots[shotIndex] ? { region, shot: shots[shotIndex] } : null;
+    }).filter(Boolean);
+    const images = await Promise.all(placements.map(placement => loadImage(placement.shot.data)));
+    const regions = frame.regions;
+    images.forEach((image, index) => {
+      const region = placements[index].region;
+      const x = region.x * width;
+      const y = region.y * height;
+      const photoWidth = region.width * width;
+      const photoHeight = region.height * height;
+      context.save();
+      context.beginPath();
+      context.rect(x, y, photoWidth, photoHeight);
+      context.clip();
+      context.filter = filters[chosenFilter].css;
+      drawCoverImage(image, x, y, photoWidth, photoHeight, getPhotoAdjustment(placements[index].shot));
+      context.restore();
+    });
+    context.save();
+    context.beginPath();
+    context.rect(0, 0, width, height);
+    regions.forEach(region => context.rect(region.x * width, region.y * height, region.width * width, region.height * height));
+    context.clip("evenodd");
+    context.drawImage(overlay, 0, 0, width, height);
+    context.restore();
+    drawPhotoStickers(width, height, frame.accent);
+    updateStickerMarker();
+    return;
+  }
   if (chosenFrame === "christmas") {
     const width = 720;
     const height = 1080;
@@ -929,7 +1078,28 @@ async function renderEditor() {
   releaseCamera();
   renderFrameChoices(document.querySelector("#editorFrames"), chosenFrame, true);
   renderFilters();
-  document.querySelector("#photoStrip").replaceChildren(...shots.map((shot, index) => {
+  renderPhotoStrip();
+  selectedPhotoIndex = Math.min(selectedPhotoIndex, shots.length - 1);
+  updatePhotoAdjustmentControls();
+  document.querySelector("#downloadClipButton").disabled = !clipUrl;
+  document.querySelector("#editorFrameName").textContent = frameInfo[chosenFrame].name;
+  showScreen("editor");
+  await renderPreview();
+}
+
+function downloadCanvas() {
+  const link = document.createElement("a");
+  link.download = "stars-photobooth-kenangan.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+
+function renderPhotoStrip() {
+  const frame = frameInfo[chosenFrame];
+  const visibleShots = frame.asset && frame.slots > 1
+    ? shots.slice(0, frame.regions.length)
+    : shots;
+  document.querySelector("#photoStrip").replaceChildren(...visibleShots.map((shot, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "photo-strip-item";
@@ -946,19 +1116,6 @@ async function renderEditor() {
     });
     return button;
   }));
-  selectedPhotoIndex = Math.min(selectedPhotoIndex, shots.length - 1);
-  updatePhotoAdjustmentControls();
-  document.querySelector("#downloadClipButton").disabled = !clipUrl;
-  document.querySelector("#editorFrameName").textContent = frameInfo[chosenFrame].name;
-  showScreen("editor");
-  await renderPreview();
-}
-
-function downloadCanvas() {
-  const link = document.createElement("a");
-  link.download = "stars-photobooth-kenangan.png";
-  link.href = canvas.toDataURL("image/png");
-  link.click();
 }
 
 async function createGif() {
@@ -1001,26 +1158,104 @@ async function createGif() {
   }
 }
 
+async function getDriveAccessToken() {
+  const config = await driveSetupPromise;
+  if (config.setupError) throw new Error(config.setupError);
+  if (!config.google_drive_client_id) {
+    throw new Error("Upload Drive belum dikonfigurasi. Admin perlu mengisi GOOGLE_DRIVE_CLIENT_ID pada pengaturan aplikasi.");
+  }
+  if (!googleIdentityReady) throw new Error("Login Google belum siap. Muat ulang halaman lalu coba lagi.");
+
+  return new Promise((resolve, reject) => {
+    const tokenClient = window.google.accounts.oauth2.initTokenClient({
+      client_id: config.google_drive_client_id,
+      scope: "https://www.googleapis.com/auth/drive",
+      callback: result => {
+        if (result.error) {
+          reject(new Error(result.error_description || "Izin Google Drive tidak diberikan."));
+          return;
+        }
+        resolve(result.access_token);
+      },
+      error_callback: result => reject(new Error(result.message || "Jendela login Google tidak dapat dibuka."))
+    });
+    tokenClient.requestAccessToken();
+  });
+}
+
+async function uploadPhotoToDrive(accessToken, folderId, name, dataUrl) {
+  const image = await fetch(dataUrl).then(response => response.blob());
+  const boundary = `photobooth_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+  const metadata = JSON.stringify({ name, mimeType: "image/jpeg", parents: [folderId] });
+  const body = new Blob([
+    `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${metadata}\r\n`,
+    `--${boundary}\r\nContent-Type: image/jpeg\r\n\r\n`,
+    image,
+    `\r\n--${boundary}--`
+  ], { type: `multipart/related; boundary=${boundary}` });
+  const response = await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": `multipart/related; boundary=${boundary}`
+    },
+    body
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const detail = result.error?.message;
+    throw new Error(detail || "Google Drive menolak unggahan. Pastikan akun memiliki akses editor ke folder tujuan.");
+  }
+}
+
 async function createPhotoQr() {
   const button = document.querySelector("#shareButton");
   const error = document.querySelector("#shareError");
   error.classList.add("hidden");
   button.disabled = true;
   button.querySelector("span").textContent = "…";
+  let uploadedCount = 0;
+  let files = [];
   try {
-    const response = await fetch("/api/share", {
+    const accessToken = await getDriveAccessToken();
+    const config = await driveSetupPromise;
+    const folderId = config.google_drive_folder_id;
+    if (!/^[A-Za-z0-9_-]+$/.test(folderId || "")) {
+      throw new Error("ID folder Google Drive belum valid. Periksa GOOGLE_DRIVE_FOLDER_ID.");
+    }
+
+    const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
+    files = shots.map((shot, index) => ({
+      name: `StarsPhotobooth_${timestamp}_Foto-${String(index + 1).padStart(2, "0")}.jpg`,
+      data: shot.data
+    }));
+    files.push({
+      name: `StarsPhotobooth_${timestamp}_Hasil-Frame.jpg`,
+      data: canvas.toDataURL("image/jpeg", .9)
+    });
+
+    for (let index = 0; index < files.length; index += 1) {
+      button.querySelector("span").textContent = `${index + 1}/${files.length}`;
+      await uploadPhotoToDrive(accessToken, folderId, files[index].name, files[index].data);
+      uploadedCount += 1;
+    }
+
+    const response = await fetch("/api/drive-qr", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ photo: canvas.toDataURL("image/jpeg", .88) })
+      body: "{}"
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "QR belum dapat dibuat.");
     document.querySelector("#shareQr").src = result.qr_data_url;
     const shareLink = document.querySelector("#shareLink");
-    shareLink.href = result.download_url;
+    shareLink.href = result.folder_url;
     document.querySelector("#shareDialog").showModal();
   } catch (errorResult) {
-    error.textContent = errorResult.message || "QR belum dapat dibuat. Coba lagi.";
+    const message = errorResult.message || "Upload belum selesai. Coba lagi.";
+    error.textContent = uploadedCount
+      ? `${message} ${uploadedCount} dari ${files.length} file sudah masuk ke Drive.`
+      : message;
     error.classList.remove("hidden");
   } finally {
     button.disabled = false;
@@ -1167,13 +1402,25 @@ stickerButtons.forEach(button => button.addEventListener("click", () => {
 }));
 canvas.addEventListener("pointerdown", event => {
   if (event.pointerType === "mouse" && event.button !== 0) return;
-  const sticker = findStickerAt(getCanvasPoint(event));
-  if (!sticker) return;
-  selectedStickerId = sticker.id;
-  draggingStickerId = sticker.id;
+  const point = getCanvasPoint(event);
+  const sticker = findStickerAt(point);
+  if (sticker) {
+    selectedStickerId = sticker.id;
+    draggingStickerId = sticker.id;
+    canvas.setPointerCapture(event.pointerId);
+    canvas.classList.add("sticker-dragging");
+    updateStickerButtons();
+    event.preventDefault();
+    return;
+  }
+  const photoIndex = findPhotoAt(point);
+  if (photoIndex === null) return;
+  selectedPhotoIndex = photoIndex;
+  draggingPhotoIndex = photoIndex;
+  lastPhotoPointerPoint = point;
   canvas.setPointerCapture(event.pointerId);
-  canvas.classList.add("sticker-dragging");
-  updateStickerButtons();
+  canvas.classList.add("photo-dragging");
+  updatePhotoAdjustmentControls();
   event.preventDefault();
 });
 canvas.addEventListener("pointermove", event => {
@@ -1185,18 +1432,32 @@ canvas.addEventListener("pointermove", event => {
     schedulePreviewRender();
     return;
   }
-  canvas.classList.toggle("sticker-hover", Boolean(findStickerAt(point)));
+  if (draggingPhotoIndex !== null) {
+    moveSelectedPhoto(point);
+    return;
+  }
+  const overSticker = Boolean(findStickerAt(point));
+  canvas.classList.toggle("sticker-hover", overSticker);
+  canvas.classList.toggle("photo-hover", !overSticker && findPhotoAt(point) !== null);
 });
-function stopStickerDrag(event) {
-  if (draggingStickerId === null) return;
+function stopCanvasDrag(event) {
+  if (draggingStickerId === null && draggingPhotoIndex === null) return;
   draggingStickerId = null;
+  draggingPhotoIndex = null;
+  lastPhotoPointerPoint = null;
   canvas.classList.remove("sticker-dragging");
+  canvas.classList.remove("photo-dragging");
   if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
 }
-canvas.addEventListener("pointerup", stopStickerDrag);
-canvas.addEventListener("pointercancel", stopStickerDrag);
+canvas.addEventListener("pointerup", stopCanvasDrag);
+canvas.addEventListener("pointercancel", stopCanvasDrag);
 document.querySelector("#editorFrames").addEventListener("click", event => {
-  if (event.target.closest("[data-frame]")) renderPreview();
+  if (!event.target.closest("[data-frame]")) return;
+  const frame = frameInfo[chosenFrame];
+  if (frame.asset && frame.slots > 1 && selectedPhotoIndex >= frame.regions.length) selectedPhotoIndex = 0;
+  renderPhotoStrip();
+  updatePhotoAdjustmentControls();
+  renderPreview();
 });
 document.querySelectorAll("[data-go-home]").forEach(button => button.addEventListener("click", event => {
   event.preventDefault();

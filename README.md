@@ -19,10 +19,19 @@ Impor repositori GitHub ini ke Vercel, atau jalankan `npx vercel@latest deploy`.
 
 Untuk preview sementara tanpa login gunakan `npx vercel@latest deploy --temporary`, kemudian klaim proyek dari tautan yang ditampilkan agar deployment tetap tersedia.
 
+### Mengaktifkan unggah Google Drive
+
+1. Aktifkan Google Drive API dan buat OAuth Client ID jenis **Web application** di Google Cloud.
+2. Tambahkan origin situs (dan `http://localhost:5000` untuk pengembangan lokal) ke **Authorized JavaScript origins** OAuth.
+3. Atur `GOOGLE_DRIVE_CLIENT_ID` pada environment aplikasi/Vercel. Folder tujuan bawaan sudah memakai folder Drive yang ditentukan di aplikasi; untuk menggantinya, atur `GOOGLE_DRIVE_FOLDER_ID`.
+4. Pastikan akun Google yang menyetujui izin OAuth memiliki akses **Editor** ke folder tujuan. Tambahkan akun sebagai OAuth test user selama aplikasi masih berstatus testing.
+
+Saat tombol QR dipilih, pengunjung menyetujui akses Google Drive, lalu semua foto sesi dan hasil frame diunggah ke folder tersebut. QR yang muncul membuka folder Drive. Izin OAuth diperlukan karena tautan folder saja tidak dapat mengunggah berkas.
+
 ## Fitur
 
 - Sesi lima foto bebas atau sesi dengan bingkai dan jumlah slot yang dipandu.
 - Sembilan filter live, cermin, pergantian kamera, timer, dan perekaman klip WebM.
-- 28 bingkai dalam kategori Galaxy, Aesthetic, Friends, Retro, End Year, dan Christmas; termasuk bingkai Merry Christmas 2026 untuk satu foto portrait. Editor mendukung zoom/geser per foto serta stiker lucu yang dapat dipindahkan dengan drag; hasilnya dapat diunduh sebagai PNG atau GIF animasi.
-- Hasil foto bisa diunduh gratis atau dibagikan lewat QR. Membuat QR mengunggah foto ke Vercel Blob publik; siapa pun dengan tautannya dapat melihatnya. Buat Blob store publik dan hubungkan ke proyek Vercel untuk mengaktifkan fitur tersebut.
-- Foto dan klip tetap di browser kecuali pengguna memilih membuat GIF atau QR. GIF diproses aplikasi; QR menyimpan hasil foto di Vercel Blob dan tidak mengenakan biaya kepada pengunjung untuk mengunduh.
+- 46 bingkai, termasuk delapan desain kosong dari arsip ZIP. Editor mendukung zoom hingga 400%, slider geser, seret langsung untuk mengatur posisi foto, serta stiker lucu tambahan.
+- Foto bisa diunduh gratis atau diunggah bersama hasil frame ke folder Google Drive. QR membuka folder Drive; aksesnya mengikuti setelan berbagi folder.
+- Foto dan klip tetap di browser kecuali pengguna memilih membuat GIF atau mengunggah foto ke Drive.
